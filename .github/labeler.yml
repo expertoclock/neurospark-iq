@@ -1,0 +1,69 @@
+ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'src/app/**'
+          - 'src/components/**'
+          - 'src/app/globals.css'
+
+psychometrics:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'src/lib/psychometrics/**'
+          - 'src/lib/puzzles/**'
+          - 'docs/PSYCHOMETRICS.md'
+          - 'docs/PUZZLE_ENGINE.md'
+
+ai-llm:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'src/lib/ai/**'
+          - 'src/app/api/ai/**'
+          - 'docs/LLM.md'
+          - 'docs/BENCHMARKS.md'
+
+devops:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'Dockerfile'
+          - 'compose*.yaml'
+          - 'Makefile'
+          - '.dockerignore'
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.md'
+          - 'docs/**'
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/**'
+
+database:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'src/lib/db/**'
+          - 'drizzle/**'
+          - 'drizzle.config.ts'
+          - 'scripts/seed-demo.ts'
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'package.json'
+          - 'pnpm-lock.yaml'
+          - 'pnpm-workspace.yaml'
+
+accessibility:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'e2e/a11y*'
+          - 'docs/ACCESSIBILITY.md'
+          - 'src/components/ui/**'
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'tests/**'
+          - 'e2e/**'

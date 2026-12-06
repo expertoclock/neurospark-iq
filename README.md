@@ -1,5 +1,15 @@
 # NeuroSpark IQ
 
+[![CI](https://github.com/expertoclock/neurospark-iq/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/expertoclock/neurospark-iq/actions/workflows/ci.yml)
+[![Docker CI](https://github.com/expertoclock/neurospark-iq/actions/workflows/docker-ci.yml/badge.svg?branch=main)](https://github.com/expertoclock/neurospark-iq/actions/workflows/docker-ci.yml)
+[![CodeQL](https://github.com/expertoclock/neurospark-iq/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/expertoclock/neurospark-iq/actions/workflows/codeql.yml)
+[![Lighthouse](https://github.com/expertoclock/neurospark-iq/actions/workflows/lighthouse.yml/badge.svg?branch=main)](https://github.com/expertoclock/neurospark-iq/actions/workflows/lighthouse.yml)
+
+![License](https://img.shields.io/badge/license-MIT-6c5ce7)
+![Next.js](https://img.shields.io/badge/Next.js-16.5-000000)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ed)
+
 **Visual adaptive cognitive assessment with a deterministic puzzle engine and a local LLM.**
 
 NeuroSpark IQ is a mobile-first web app that measures five visual cognitive domains with
@@ -97,6 +107,8 @@ The psychometric design is documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) an
 
 Every session and contribution follows [`AGENTS.md`](AGENTS.md): deterministic grading, no
 client-side answer keys, mobile-first accessibility, honest norms, and a 2 vCPU Docker budget.
+The repository automation and honest badge strategy are documented in
+[`docs/GITHUB_BADGES_PLAYBOOK.md`](docs/GITHUB_BADGES_PLAYBOOK.md).
 
 ## Contributing
 

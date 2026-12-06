@@ -14,6 +14,7 @@ coverage/
 playwright-report/
 test-results/
 .playwright/
+.lighthouseci/
 
 # local data and secrets
 .env

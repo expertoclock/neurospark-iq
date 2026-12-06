@@ -1,0 +1,78 @@
+name: Visual puzzle idea
+description: Propose a deterministic puzzle rule for one of the five domains.
+title: '[puzzle] '
+labels:
+  - puzzle
+  - psychometrics
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every scored puzzle needs a seeded generator, an independent solver, exactly one correct
+        option, and a visible confirmation path. Color alone can never carry the answer.
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - Gf — fluid reasoning
+        - Gv — visual-spatial
+        - Gq/Gf — pattern and sequence
+        - Gwm — working memory
+        - Gs — processing speed
+    validations:
+      required: true
+
+  - type: textarea
+    id: rule
+    attributes:
+      label: Rule and variation
+      description: What changes across the grid, sequence, or trial? What stays constant?
+      placeholder: |
+        Example: count increases by one across each row; fill alternates; one cell is hidden.
+    validations:
+      required: true
+
+  - type: textarea
+    id: uniqueness
+    attributes:
+      label: Why is the answer unique?
+      description: How would an independent solver verify exactly one option?
+    validations:
+      required: true
+
+  - type: textarea
+    id: distractors
+    attributes:
+      label: Distractor strategy
+      description: Which near-miss rules or attributes should the wrong options violate?
+
+  - type: textarea
+    id: sketch
+    attributes:
+      label: Sketch or reference
+      description: A rough SVG, ASCII grid, image, or link is welcome. Do not copy a copyrighted item bank.
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Intended difficulty
+      options:
+        - Easy
+        - Medium
+        - Hard
+        - Very hard
+        - Adaptive range
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Determinism and safety
+      options:
+        - label: The idea can be generated from a seed without network or time input.
+          required: true
+        - label: The answer can be encoded without color alone.
+          required: true
+        - label: This is an original idea, not a copied test item.
+          required: true
