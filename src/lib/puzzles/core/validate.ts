@@ -156,7 +156,10 @@ export function validateGeneratedItem(
   let solved: AnswerKey;
 
   try {
-    solved = solver.solve(payload);
+    solved = solver.solve(payload, {
+      spec: generated.spec,
+      ...(generated.analysis ? { analysis: generated.analysis } : {}),
+    });
   } catch (error) {
     return {
       ok: false,

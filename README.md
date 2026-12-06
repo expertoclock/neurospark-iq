@@ -17,9 +17,11 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 1 Docker runtime. The assessment engine and playable UI are being built in
+> **Status:** Phase 2 puzzle engine. The deterministic core is merged and Gf progressive matrices
+> are implemented; the remaining visual domains, IRT scoring, and playable UI are being built in
 > vertical slices. The current app is a visual scaffold with a working SQLite schema, demo
-> leaderboard seed, and full/lite Docker stacks, not yet a playable assessment.
+> leaderboard seed, full/lite Docker stacks, and a verified Gf generator, not yet a playable
+> assessment.
 
 ---
 
