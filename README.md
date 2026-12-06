@@ -101,7 +101,8 @@ UI. Scores are estimates with confidence intervals, not diagnoses. Do not use th
 educational-placement, hiring, or eligibility decisions.
 
 The psychometric design is documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and will grow into
-`docs/PSYCHOMETRICS.md` as the engine lands.
+`docs/PSYCHOMETRICS.md` as the engine lands. The deterministic engine contract is documented in
+[`docs/PUZZLE_ENGINE.md`](docs/PUZZLE_ENGINE.md).
 
 ## Repository guardrails
 

@@ -24,6 +24,9 @@ All notable changes to this project are documented here. The format follows
 - GitHub Actions for quality, Docker CI, multi-arch GHCR publishing, CodeQL, Lighthouse, release,
   and PR labeling; Dependabot, issue forms, PR template, CODEOWNERS, social preview, and the
   badges playbook.
+- Deterministic puzzle core: seeded RNG, strict typed scene graph, semantic fill/pattern tokens,
+  canonical visual fingerprints, client/server contracts, independent-solver validation, bank
+  metadata, and 42 core tests.
 
 ### Planned
 
