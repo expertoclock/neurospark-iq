@@ -21,6 +21,18 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Toolchain holds: revisit when Next/ESLint plugins support the next majors.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+      - dependency-name: eslint
+        update-types:
+          - version-update:semver-major
+      # Keep types aligned with the Node 22 runtime image.
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /

@@ -88,5 +88,6 @@ seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 dom
 
 - [`AGENTS.md`](AGENTS.md) — engineering guardrails.
 - [`README.md`](README.md) — product overview and quick start.
-- `docs/PSYCHOMETRICS.md`, `docs/PUZZLE_ENGINE.md`, `docs/DOCKER.md`, `docs/LLM.md` — added as
-  their phases land.
+- [`docs/PUZZLE_ENGINE.md`](docs/PUZZLE_ENGINE.md) — deterministic scene graph, contracts,
+  validation, and bank.
+- `docs/PSYCHOMETRICS.md`, `docs/LLM.md` — added as their phases land.
