@@ -7,8 +7,9 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 1 foundation. The assessment engine, Docker stack, and UI are being built
-> in vertical slices. The current app is a visual scaffold, not yet a playable assessment.
+> **Status:** Phase 1 data layer. The assessment engine, Docker stack, and playable UI are being
+> built in vertical slices. The current app is a visual scaffold with a working SQLite schema and
+> demo leaderboard seed, not yet a playable assessment.
 
 ---
 
@@ -37,13 +38,16 @@ huge visual puzzles, honest confidence intervals, and no clinical theater.
 
 ```bash
 pnpm install
+pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). The seed creates a clearly marked synthetic
+leaderboard cohort so the ranking UI has data before real attempts exist.
 
-The Docker stack, SQLite database, and model bootstrap are added in the next Phase 1 slices.
-The planned one-command flow is:
+The Docker stack and model bootstrap are added in the next Phase 1 slices. The planned
+one-command flow is:
 
 ```bash
 cp .env.example .env   # then set a real APP_SECRET

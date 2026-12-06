@@ -13,11 +13,13 @@ Thanks for helping build a more honest, more visual cognitive assessment.
 
 ```bash
 pnpm install
+pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
 
 Requirements: Node 22+, pnpm 12.24+ (the repo pins both), Docker only when working on the
-runtime stack.
+runtime stack. The seed is synthetic and clearly marked; it never creates real profiles.
 
 ## Branches and commits
 

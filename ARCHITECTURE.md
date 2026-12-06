@@ -39,6 +39,23 @@ Next.js 16 standalone
 6. LLM failure never blocks gameplay or results.
 7. SQLite and the in-memory AI queue assume one app process.
 
+## Data model (v1)
+
+| Table                 | Purpose                                                                         |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `profiles`            | Anonymous player identity, avatar, age bracket, leaderboard opt-in              |
+| `attempts`            | Mode, status, timing, final θ/SE/IQ/CI, tier, archetype, validity, norm version |
+| `attempt_items`       | Served item snapshot, server-only answer key, response, latency, θ before/after |
+| `leaderboard_entries` | Overall and per-domain rankings; synthetic rows are marked                      |
+| `norm_sets`           | Versioned demo/collected norm parameters by domain and age bracket              |
+| `ai_events`           | LLM/report latency and status without prompts or PII                            |
+| `app_meta`            | Health probe, demo seed version, and engine metadata                            |
+
+IDs are UUID text, timestamps are epoch milliseconds, and JSON columns are validated with Zod at
+the boundary. SQLite runs in WAL mode with `busy_timeout=5000` and `foreign_keys=ON`. The demo
+seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 domain rows each
+(3,600 leaderboard rows total).
+
 ## Planned data flow
 
 1. Browser creates an anonymous profile (HMAC cookie) and starts an attempt.
