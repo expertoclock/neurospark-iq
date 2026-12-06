@@ -105,6 +105,20 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 - XOR/union superposition is a follow-up rule variant. It is not in the current bank; the first
   slice intentionally uses rules that are visually unambiguous and independently verifiable.
 
+## Gs processing speed
+
+`gs.match` is implemented in `src/lib/puzzles/gs/`.
+
+- A target glyph is matched against six options under a 12–14.4 second item budget.
+- Distractors are the same base glyph with different rotations or mirror states, maximizing
+  perceptual similarity.
+- The independent solver compares canonical glyph models and requires exactly one exact match.
+- The item carries `timeLimitMs`; the assessment API will treat server elapsed time as
+  authoritative and reject late answers.
+- 10,000 seeds check exactly one match, six unique option scenes, no answer-key leakage, payload
+  under 30 KB, and generation under 25 ms.
+- A 240-item Gs bank is generated.
+
 ## Gwm working memory
 
 `gwm.span` and `gwm.nback` are implemented in `src/lib/puzzles/gwm/`.
@@ -184,7 +198,7 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 | `gq.sequence` | Gq     | Visual rhythms, base-10 number patterns                    | Choice             | Implemented |
 | `gwm.span`    | Gwm    | Corsi-style tile recall                                    | Tile sequence      | Implemented |
 | `gwm.nback`   | Gwm    | Visual N-back blocks                                       | Per-trial response | Implemented |
-| `gs.match`    | Gs     | Timed symbol match-to-target                               | Choice             | Planned     |
+| `gs.match`    | Gs     | Timed symbol match-to-target                               | Choice             | Implemented |
 
 `gv.rotation` may emit rotation or silhouette mode items. `gv.mirror` is a separate generator
 because its independent solver tests reflection rather than pure rotation.
@@ -197,9 +211,10 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **70 tests** — core, Gf, Gv rotation/mirror, Gv cube nets, Gq sequences, and Gwm
-span/N-back. Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net
-seeds, 10,000 Gq seeds, 10,000 span seeds, and 10,000 N-back seeds.
+Current coverage: **75 tests** — all five domain generators plus the core. Property coverage is
+10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net seeds, 10,000 Gq seeds, 10,000 span
+seeds, 10,000 N-back seeds, and 10,000 Gs seeds. Each domain builds a 240-item bank (Gv has 240
+rotation/mirror plus 120 cube-net items).
 
-The next gate is Gs speed: server-authoritative timing, unique targets, valid scene schema,
-payload under 30 KB, and 10,000-seed coverage.
+The next gate is the IRT 2PL adaptive engine, age norms, and the assessment API. Timing for Gs
+becomes server-authoritative there.

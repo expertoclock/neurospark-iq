@@ -40,6 +40,8 @@ All notable changes to this project are documented here. The format follows
   20,000-seed suite, and a 240-item bank.
 - PR labeler switched to `pull_request` with a same-repo guard after GitHub began blocking
   `pull_request_target` by default on public repositories.
+- Gs processing-speed generator: timed exact-glyph matching, six perceptually similar options,
+  independent target solver, 10,000-seed suite, and a 240-item bank.
 
 ### Planned
 
