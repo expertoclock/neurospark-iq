@@ -19,6 +19,7 @@ export const INSTRUCTION_KEYS = [
   'matrix.find-missing',
   'rotation.find-match',
   'mirror.find-match',
+  'silhouette.find-match',
   'cube.net-match',
   'sequence.find-next',
   'span.recall',

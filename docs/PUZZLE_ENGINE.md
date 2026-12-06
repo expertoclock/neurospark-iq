@@ -105,20 +105,39 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 - XOR/union superposition is a follow-up rule variant. It is not in the current bank; the first
   slice intentionally uses rules that are visually unambiguous and independently verifiable.
 
+## Gv rotation, mirror, and silhouette
+
+`gv.rotation` and `gv.mirror` are implemented in `src/lib/puzzles/gv/`.
+
+- A seeded chiral polygon with 6–9 vertices is generated and rejected if it has rotational or
+  mirror symmetry.
+- A correct rotated or mirrored option is produced, with five near-misses from the opposite
+  transformation or other rotations.
+- The target is an outlined polygon with an orientation marker; options are solid silhouettes.
+- The independent solver centers both point sets and tests rotational congruence (and a
+  reflected variant for mirror mode) without reading the answer key.
+- Rotation mode draws rotated targets and mirrored distractors; mirror mode draws reflected
+  targets and rotated distractors; silhouette mode uses the rotation rule with a filled option
+  presentation.
+- 10,000 seeds per generator check exactly one match, six unique option scenes, no answer-key
+  leakage, payload under 30 KB, and generation under 30 ms.
+- Folded cube nets remain a separate Gv slice because they need a face-adjacency folding model.
+
 ## Generator status
 
 | Generator     | Domain | Rule family                                                | Answer             | Status      |
 | ------------- | ------ | ---------------------------------------------------------- | ------------------ | ----------- |
 | `gf.matrix`   | Gf     | Constant and row/column sequence rules; rotation and count | Choice             | Implemented |
-| `gv.rotation` | Gv     | Mental rotation, mirror detection, silhouette              | Choice             | Planned     |
+| `gv.rotation` | Gv     | Mental rotation, silhouette                                | Choice             | Implemented |
+| `gv.mirror`   | Gv     | Mirror detection                                           | Choice             | Implemented |
 | `gv.cube-net` | Gv     | Cube nets, face adjacency, orientation                     | Choice             | Planned     |
 | `gq.sequence` | Gq     | Visual rhythms, base-10 number patterns                    | Choice             | Planned     |
 | `gwm.span`    | Gwm    | Corsi-style tile recall                                    | Tile sequence      | Planned     |
 | `gwm.nback`   | Gwm    | Visual N-back blocks                                       | Per-trial response | Planned     |
 | `gs.match`    | Gs     | Timed symbol match-to-target                               | Choice             | Planned     |
 
-`gv.mirror` is reserved as a separate generator ID for mirror-only items if the combined
-rotation/mirror generator grows too large.
+`gv.rotation` may emit rotation or silhouette mode items. `gv.mirror` is a separate generator
+because its independent solver tests reflection rather than pure rotation.
 
 ## AI boundary
 
@@ -128,9 +147,10 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **47 tests** — 42 core tests plus the Gf generator/solver/bank suite. Gf adds a
-10,000-seed property run and a 240-item bank build.
+Current coverage: **53 tests** — 42 core tests, the Gf generator/solver/bank suite, and the Gv
+rotation/mirror suite. Gf adds 10,000 seeds; Gv adds 10,000 rotation seeds and 10,000 mirror
+seeds, plus a 240-item bank build.
 
-The next gate is the same 10k-seed property suite for Gv, Gq, Gwm, and Gs: exactly one answer,
-unique options, valid scene schema, finite geometry, no color-only differences, payload under
-30 KB, and generation within the target budget.
+The next gates are folded cube nets and the same 10k-seed property suite for Gq, Gwm, and Gs:
+exactly one answer, unique options, valid scene schema, finite geometry, no color-only
+differences, payload under 30 KB, and generation within the target budget.
