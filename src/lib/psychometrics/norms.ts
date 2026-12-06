@@ -6,11 +6,11 @@
  * must not be presented as a representative or clinical norm sample.
  */
 
-import { TIERS, type TierId } from '@/lib/constants';
+import { AGE_GROUPS, TIERS, type AgeGroup, type TierId } from '@/lib/constants';
 import { DOMAIN_CODES } from '@/lib/puzzles/core/contracts';
 
-export const NORM_AGE_GROUPS = ['kids', 'teens', 'adults', 'seniors'] as const;
-export type NormAgeGroup = (typeof NORM_AGE_GROUPS)[number];
+export const NORM_AGE_GROUPS = AGE_GROUPS;
+export type NormAgeGroup = AgeGroup;
 
 export const NORM_DOMAINS = ['overall', ...DOMAIN_CODES] as const;
 export type NormDomain = (typeof NORM_DOMAINS)[number];

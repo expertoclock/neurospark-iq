@@ -5,6 +5,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1).default('file:./data/neurospark.db'),
   DATABASE_AUTH_TOKEN: z.string().min(1).optional(),
   APP_SECRET: z.string().min(32).optional(),
+  APP_URL: z.string().url().default('http://localhost:3000'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   SEED_DEMO_DATA: z
     .enum(['true', 'false'])

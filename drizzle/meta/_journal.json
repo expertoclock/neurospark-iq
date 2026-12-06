@@ -8,6 +8,20 @@
       "when": 1796583863446,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796598467370,
+      "tag": "0001_dapper_captain_universe",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796598972714,
+      "tag": "0002_parched_jack_flag",
+      "breakpoints": true
     }
   ]
 }

@@ -46,6 +46,10 @@ export const DOMAINS = [
 
 export type DomainCode = (typeof DOMAINS)[number]['code'];
 
+export const AGE_GROUPS = ['kids', 'teens', 'adults', 'seniors'] as const;
+
+export type AgeGroup = (typeof AGE_GROUPS)[number];
+
 export const TEST_MODES = [
   {
     id: 'quick',
@@ -83,6 +87,19 @@ export const TIERS = [
 
 export type TierId = (typeof TIERS)[number]['id'];
 
+export const AVATAR_IDS = [
+  'nova',
+  'orbit',
+  'bloom',
+  'spark',
+  'ripple',
+  'comet',
+  'pebble',
+  'leaf',
+] as const;
+
+export type AvatarId = (typeof AVATAR_IDS)[number];
+
 export const AVATARS = [
   { id: 'nova', label: 'Nova', accent: 'violet' },
   { id: 'orbit', label: 'Orbit', accent: 'cyan' },
@@ -92,6 +109,4 @@ export const AVATARS = [
   { id: 'comet', label: 'Comet', accent: 'violet' },
   { id: 'pebble', label: 'Pebble', accent: 'cyan' },
   { id: 'leaf', label: 'Leaf', accent: 'lime' },
-] as const;
-
-export type AvatarId = (typeof AVATARS)[number]['id'];
+] as const satisfies readonly { id: AvatarId; label: string; accent: string }[];
