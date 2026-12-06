@@ -90,4 +90,5 @@ seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 dom
 - [`README.md`](README.md) — product overview and quick start.
 - [`docs/PUZZLE_ENGINE.md`](docs/PUZZLE_ENGINE.md) — deterministic scene graph, contracts,
   validation, and bank.
-- `docs/PSYCHOMETRICS.md`, `docs/LLM.md` — added as their phases land.
+- [`docs/PSYCHOMETRICS.md`](docs/PSYCHOMETRICS.md) — 2PL model, EAP, CAT, demo norms, validity.
+- `docs/LLM.md` — added as its phase lands.

@@ -42,6 +42,9 @@ All notable changes to this project are documented here. The format follows
   `pull_request_target` by default on public repositories.
 - Gs processing-speed generator: timed exact-glyph matching, six perceptually similar options,
   independent target solver, 10,000-seed suite, and a 240-item bank.
+- IRT 2PL psychometric engine: fixed-grid EAP, posterior SE and 95% intervals,
+  Fisher-information CAT with exact mode quotas and seeded top-five jitter, demo norms,
+  validity-aware CI widening, versioned scoring, and 26 engine tests.
 
 ### Planned
 

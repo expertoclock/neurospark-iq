@@ -85,7 +85,8 @@ Domain generators must ship their own solver and a 10k-seed property test once i
 `core/bank.ts` defines the bank entry contract: item spec, difficulty `b`, discrimination `a`,
 complexity, and expected seconds. The bank target is 240 items per domain (1,200 total) across
 five difficulty bands. The bank is metadata only; answer keys are generated server-side when an
-item is served. Preselection and 2PL Fisher-information selection land with the IRT engine.
+item is served. Fisher-information selection and domain quotas are implemented in
+[`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md).
 
 ## Gf progressive matrices
 
@@ -211,10 +212,11 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **75 tests** — all five domain generators plus the core. Property coverage is
-10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net seeds, 10,000 Gq seeds, 10,000 span
-seeds, 10,000 N-back seeds, and 10,000 Gs seeds. Each domain builds a 240-item bank (Gv has 240
-rotation/mirror plus 120 cube-net items).
+Current coverage: **101 tests** — all five domain generators, the deterministic core, and the IRT
+2PL psychometric engine. Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds,
+10,000 cube-net seeds, 10,000 Gq seeds, 10,000 span seeds, 10,000 N-back seeds, and 10,000 Gs
+seeds. Each domain builds a 240-item bank (Gv has 240 rotation/mirror plus 120 cube-net items).
 
-The next gate is the IRT 2PL adaptive engine, age norms, and the assessment API. Timing for Gs
-becomes server-authoritative there.
+The next gate is the assessment API: anonymous ownership, server-authoritative timing, idempotent
+grading, adaptive item serving, and persistence of the versioned score. Scoring details are in
+[`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md).

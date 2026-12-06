@@ -17,11 +17,10 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 2 puzzle engine. All five visual domains (Gf, Gv, Gq, Gwm, Gs) are
-> implemented with independent solvers and 75 tests; IRT scoring, the assessment API, and the
-> playable UI remain. The current app is a visual scaffold with a working SQLite schema, demo
-> leaderboard seed, full/lite Docker stacks, and a verified five-domain puzzle engine, not yet a
-> playable assessment.
+> **Status:** Phase 2 psychometrics. All five visual domains and the IRT 2PL scoring engine are
+> implemented with 101 tests; the assessment API and playable UI remain. The current app is a
+> visual scaffold with a working SQLite schema, demo leaderboard seed, full/lite Docker stacks,
+> and a verified five-domain puzzle and scoring engine, not yet a playable assessment.
 
 ---
 
@@ -102,9 +101,9 @@ or Raven’s Progressive Matrices. Version 1 uses **demo norms** that are clearl
 UI. Scores are estimates with confidence intervals, not diagnoses. Do not use them for medical,
 educational-placement, hiring, or eligibility decisions.
 
-The psychometric design is documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and will grow into
-`docs/PSYCHOMETRICS.md` as the engine lands. The deterministic engine contract is documented in
-[`docs/PUZZLE_ENGINE.md`](docs/PUZZLE_ENGINE.md).
+The psychometric design is documented in [`docs/PSYCHOMETRICS.md`](docs/PSYCHOMETRICS.md): the
+2PL model, fixed-grid EAP, adaptive selection, demo norms, and validity screening. The
+deterministic engine contract is documented in [`docs/PUZZLE_ENGINE.md`](docs/PUZZLE_ENGINE.md).
 
 ## Repository guardrails
 
