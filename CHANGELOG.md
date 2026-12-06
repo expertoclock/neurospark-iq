@@ -32,6 +32,8 @@ All notable changes to this project are documented here. The format follows
   10,000-seed solvability suite.
 - Gv spatial generators: chiral polygon rotation/mirror/silhouette items, five distractors,
   independent geometric congruence solver, 20,000-seed suite, and a 240-item bank.
+- Gv folded-cube-net generator: tree-net folding, oriented face glyphs, isometric cube options,
+  independent re-fold solver, 10,000-seed suite, and a 120-item bank.
 
 ### Planned
 

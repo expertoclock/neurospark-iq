@@ -105,6 +105,23 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 - XOR/union superposition is a follow-up rule variant. It is not in the current bank; the first
   slice intentionally uses rules that are visually unambiguous and independently verifiable.
 
+## Gv folded cube nets
+
+`gv.cube-net` is implemented in `src/lib/puzzles/gv/cube-net/`.
+
+- Six-cell tree polyominoes are grown, folded, and rejected unless they produce six distinct cube
+  faces.
+- Each face carries one of six distinct oriented glyphs; the net shows them upright.
+- The cube renderer draws the visible front/right/top faces with the folded face frames and
+  isometric projection.
+- The independent solver folds the net again and compares each option's visible face symbols
+  and rotations. A distractor with one swapped or rotated visible symbol is rejected.
+- Options use symbol swaps, visible-symbol rotations, and visible/hidden swaps, then deduplicate
+  visible signatures.
+- 10,000 seeds check exactly one match, six unique option scenes, no answer-key leakage, payload
+  under 30 KB, and generation under 40 ms.
+- A 120-item cube-net bank is generated separately from the rotation/mirror bank.
+
 ## Gv rotation, mirror, and silhouette
 
 `gv.rotation` and `gv.mirror` are implemented in `src/lib/puzzles/gv/`.
@@ -121,7 +138,7 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
   presentation.
 - 10,000 seeds per generator check exactly one match, six unique option scenes, no answer-key
   leakage, payload under 30 KB, and generation under 30 ms.
-- Folded cube nets remain a separate Gv slice because they need a face-adjacency folding model.
+  Cube nets are implemented as the separate `gv.cube-net` generator described above.
 
 ## Generator status
 
@@ -130,7 +147,7 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 | `gf.matrix`   | Gf     | Constant and row/column sequence rules; rotation and count | Choice             | Implemented |
 | `gv.rotation` | Gv     | Mental rotation, silhouette                                | Choice             | Implemented |
 | `gv.mirror`   | Gv     | Mirror detection                                           | Choice             | Implemented |
-| `gv.cube-net` | Gv     | Cube nets, face adjacency, orientation                     | Choice             | Planned     |
+| `gv.cube-net` | Gv     | Cube nets, face adjacency, orientation                     | Choice             | Implemented |
 | `gq.sequence` | Gq     | Visual rhythms, base-10 number patterns                    | Choice             | Planned     |
 | `gwm.span`    | Gwm    | Corsi-style tile recall                                    | Tile sequence      | Planned     |
 | `gwm.nback`   | Gwm    | Visual N-back blocks                                       | Per-trial response | Planned     |
@@ -147,10 +164,10 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **53 tests** — 42 core tests, the Gf generator/solver/bank suite, and the Gv
-rotation/mirror suite. Gf adds 10,000 seeds; Gv adds 10,000 rotation seeds and 10,000 mirror
-seeds, plus a 240-item bank build.
+Current coverage: **59 tests** — 42 core tests, Gf generator/solver/bank, Gv rotation/mirror, and
+Gv cube nets. Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, and 10,000
+cube-net seeds.
 
-The next gates are folded cube nets and the same 10k-seed property suite for Gq, Gwm, and Gs:
-exactly one answer, unique options, valid scene schema, finite geometry, no color-only
-differences, payload under 30 KB, and generation within the target budget.
+The next gates are the same 10k-seed property suite for Gq, Gwm, and Gs: exactly one answer,
+unique options, valid scene schema, finite geometry, no color-only differences, payload under
+30 KB, and generation within the target budget.
