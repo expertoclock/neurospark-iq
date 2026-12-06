@@ -105,6 +105,22 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 - XOR/union superposition is a follow-up rule variant. It is not in the current bank; the first
   slice intentionally uses rules that are visually unambiguous and independently verifiable.
 
+## Gq visual rhythms and base-10 number patterns
+
+`gq.sequence` is implemented in `src/lib/puzzles/gq/`.
+
+- Visual mode: four visible glyphs with shape, count, rotation, fill, and size patterns; choose the
+  fifth from four options.
+- Number mode: four visible numbers rendered as base-10 rods and dots; choose the next block.
+- Visual patterns use per-attribute constant or cycle rules. Number patterns use arithmetic or
+  alternating steps bounded to 1–60.
+- Distractors mutate one visual attribute or one number by a near-miss amount.
+- The independent solver applies the serialized patterns to index 4 and requires exactly one
+  matching option.
+- 10,000 seeds check exactly one match, four unique option scenes, no answer-key leakage, payload
+  under 30 KB, and generation under 25 ms.
+- A 240-item Gq bank is generated.
+
 ## Gv folded cube nets
 
 `gv.cube-net` is implemented in `src/lib/puzzles/gv/cube-net/`.
@@ -148,7 +164,7 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 | `gv.rotation` | Gv     | Mental rotation, silhouette                                | Choice             | Implemented |
 | `gv.mirror`   | Gv     | Mirror detection                                           | Choice             | Implemented |
 | `gv.cube-net` | Gv     | Cube nets, face adjacency, orientation                     | Choice             | Implemented |
-| `gq.sequence` | Gq     | Visual rhythms, base-10 number patterns                    | Choice             | Planned     |
+| `gq.sequence` | Gq     | Visual rhythms, base-10 number patterns                    | Choice             | Implemented |
 | `gwm.span`    | Gwm    | Corsi-style tile recall                                    | Tile sequence      | Planned     |
 | `gwm.nback`   | Gwm    | Visual N-back blocks                                       | Per-trial response | Planned     |
 | `gs.match`    | Gs     | Timed symbol match-to-target                               | Choice             | Planned     |
@@ -164,10 +180,10 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **59 tests** — 42 core tests, Gf generator/solver/bank, Gv rotation/mirror, and
-Gv cube nets. Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, and 10,000
-cube-net seeds.
+Current coverage: **64 tests** — core, Gf, Gv rotation/mirror, Gv cube nets, and Gq sequences.
+Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net seeds, and
+10,000 mixed Gq seeds.
 
-The next gates are the same 10k-seed property suite for Gq, Gwm, and Gs: exactly one answer,
-unique options, valid scene schema, finite geometry, no color-only differences, payload under
-30 KB, and generation within the target budget.
+The next gates are Gwm and Gs: exactly one answer, unique options, valid scene schema, finite
+geometry, no color-only differences, payload under 30 KB, and generation within the target
+budget.

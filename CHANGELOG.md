@@ -34,6 +34,8 @@ All notable changes to this project are documented here. The format follows
   independent geometric congruence solver, 20,000-seed suite, and a 240-item bank.
 - Gv folded-cube-net generator: tree-net folding, oriented face glyphs, isometric cube options,
   independent re-fold solver, 10,000-seed suite, and a 120-item bank.
+- Gq sequence generator: visual rhythm cycles and base-10 number patterns, four-option
+  near-miss distractors, independent next-term solver, 10,000-seed suite, and a 240-item bank.
 
 ### Planned
 
