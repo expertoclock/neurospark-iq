@@ -1,7 +1,14 @@
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
+const envPath = resolve(root, '.env');
+
+if (existsSync(envPath)) {
+  process.loadEnvFile(envPath);
+}
+
 const env = { ...process.env };
 
 if (!env.DATABASE_URL) {

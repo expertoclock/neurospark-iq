@@ -1,0 +1,131 @@
+services:
+  data-init:
+    image: alpine:3.22
+    user: '0:0'
+    network_mode: none
+    read_only: true
+    restart: 'no'
+    command:
+      - sh
+      - -c
+      - mkdir -p /app/data && chown -R 1001:1001 /app/data && chmod 0770 /app/data
+    volumes:
+      - app_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+  db-migrate:
+    build:
+      context: .
+      target: migrator
+    user: '1001:1001'
+    network_mode: none
+    restart: 'no'
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: file:/app/data/neurospark.db
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      NODE_ENV: production
+      HOME: /tmp
+      TMPDIR: /tmp
+    volumes:
+      - app_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: '0.4'
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+  web:
+    build:
+      context: .
+      target: runner
+    user: '1001:1001'
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
+    ports:
+      - '${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000'
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      HOSTNAME: 0.0.0.0
+      APP_SECRET: ${APP_SECRET:?APP_SECRET is required. Run make init.}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      DATABASE_URL: file:/app/data/neurospark.db
+      SEED_DEMO_DATA: 'false'
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_MODEL: ${LLM_MODEL:-lfm3:1.7b}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TZ: UTC
+      HOME: /tmp
+      TMPDIR: /tmp
+    volumes:
+      - app_data:/app/data
+    networks:
+      - frontend
+      - backend
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 15s
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: 768M
+          pids: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  app_data:
+
+networks:
+  frontend:
+  backend:
+    internal: true

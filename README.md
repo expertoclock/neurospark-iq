@@ -7,9 +7,9 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 1 data layer. The assessment engine, Docker stack, and playable UI are being
-> built in vertical slices. The current app is a visual scaffold with a working SQLite schema and
-> demo leaderboard seed, not yet a playable assessment.
+> **Status:** Phase 1 Docker runtime. The assessment engine and playable UI are being built in
+> vertical slices. The current app is a visual scaffold with a working SQLite schema, demo
+> leaderboard seed, and full/lite Docker stacks, not yet a playable assessment.
 
 ---
 
@@ -46,14 +46,28 @@ pnpm dev
 Open [http://localhost:3000](http://localhost:3000). The seed creates a clearly marked synthetic
 leaderboard cohort so the ranking UI has data before real attempts exist.
 
-The Docker stack and model bootstrap are added in the next Phase 1 slices. The planned
-one-command flow is:
+### Docker
 
 ```bash
-cp .env.example .env   # then set a real APP_SECRET
-make up                # app + SQLite + Ollama + model pull
-make up-lite           # app + SQLite only, no model
+make up          # app + SQLite + Ollama + model pull
+make health
+make logs
+make down        # preserves SQLite and model volumes
 ```
+
+`make up` creates `.env` with a generated `APP_SECRET` if it is missing. The first run pulls the
+Ollama image and the ~1.1 GB `lfm3:1.7b` model; the web app is available while the model loads.
+
+For CI or a low-RAM demo host:
+
+```bash
+make up-lite     # app + SQLite only, no model
+make docker-test # build, start, and health-check the lite stack
+```
+
+See [`docs/DOCKER.md`](docs/DOCKER.md) for the topology, permission chain, model pull, GPU
+override, and troubleshooting, and [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for the measured
+CPU model latency.
 
 ## Stack
 

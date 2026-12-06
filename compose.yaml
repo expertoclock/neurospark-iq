@@ -1,0 +1,5 @@
+name: neurospark-iq
+
+include:
+  - compose.app.yaml
+  - compose.llm.yaml

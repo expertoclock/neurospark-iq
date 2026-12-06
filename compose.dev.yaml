@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    user: '0:0'
+    command:
+      - pnpm
+      - dev
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: file:/app/data/neurospark.db
+      LLM_ENABLED: 'true'
+    volumes:
+      - .:/app
+      - web_node_modules:/app/node_modules
+    ports:
+      - '${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000'
+
+  ollama:
+    ports:
+      - '127.0.0.1:${OLLAMA_DEBUG_PORT:-11435}:11434'
+
+volumes:
+  web_node_modules:

@@ -39,6 +39,14 @@ Next.js 16 standalone
 6. LLM failure never blocks gameplay or results.
 7. SQLite and the in-memory AI queue assume one app process.
 
+## Runtime
+
+The default runtime is `docker compose -f compose.yaml up -d`: a non-root Next.js standalone
+container, a SQLite volume, a one-shot migrator/seed job, and an Ollama sidecar on an internal
+backend network. The web app does not wait for the model pull. The lite path
+(`compose.lite.yaml`) runs app + SQLite only. Full details are in
+[`docs/DOCKER.md`](docs/DOCKER.md).
+
 ## Data model (v1)
 
 | Table                 | Purpose                                                                         |

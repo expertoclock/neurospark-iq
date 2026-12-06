@@ -16,6 +16,11 @@ All notable changes to this project are documented here. The format follows
 - Drizzle/libSQL data layer with profiles, attempts, item snapshots, leaderboard entries, norms,
   AI events, app metadata, WAL initialization, migrations, and a deterministic demo seed.
 - Database health check wired into `/api/health`.
+- Multi-stage Docker runtime with standalone Next.js, non-root web/migrator users, and a
+  data-volume permission bootstrap.
+- Compose app/LLM modules, lite mode, dev source mounts, GPU override, Ollama model bootstrap,
+  health checks, resource limits, and the Makefile workflow.
+- SQLite snapshot backups and a CPU LLM benchmark command, with measured `lfm3:1.7b` latency.
 
 ### Planned
 

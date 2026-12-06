@@ -50,6 +50,15 @@ pnpm db:seed             # deterministic synthetic leaderboard cohort
 pnpm e2e                 # Playwright (added in Phase 6)
 ```
 
+Docker:
+
+```bash
+make up                  # full stack, model pull
+make up-lite             # app + SQLite only
+make health
+make docker-test         # build/start/health-check lite
+```
+
 Never run `npm` or `yarn`; this is a pnpm-only repository.
 
 ## TypeScript
