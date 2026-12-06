@@ -13,10 +13,12 @@ All notable changes to this project are documented here. The format follows
 - `AGENTS.md` project guardrails and the first visual landing shell.
 - Basic `/api/health` web check.
 - MIT license, contribution guide, security policy, code of conduct, and architecture notes.
+- Drizzle/libSQL data layer with profiles, attempts, item snapshots, leaderboard entries, norms,
+  AI events, app metadata, WAL initialization, migrations, and a deterministic demo seed.
+- Database health check wired into `/api/health`.
 
 ### Planned
 
-- Drizzle/libSQL data layer, migrations, and demo leaderboard seed.
 - Docker multi-stage runtime, compose modules, lite mode, and Makefile.
 - Deterministic puzzle engine and IRT 2PL adaptive scoring.
 - Local LLM provider with deterministic fallback.

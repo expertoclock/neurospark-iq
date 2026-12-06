@@ -44,6 +44,9 @@ pnpm format              # Prettier write
 pnpm format:check
 pnpm test                # Vitest
 pnpm test:coverage
+pnpm db:generate         # Drizzle migration from schema
+pnpm db:migrate          # apply migrations to the local SQLite file
+pnpm db:seed             # deterministic synthetic leaderboard cohort
 pnpm e2e                 # Playwright (added in Phase 6)
 ```
 

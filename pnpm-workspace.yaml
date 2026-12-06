@@ -1,5 +1,4 @@
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - esbuild
 minimumReleaseAgeExclude:
   - lint-staged@17.7.0
+allowBuilds:
+  esbuild: true
