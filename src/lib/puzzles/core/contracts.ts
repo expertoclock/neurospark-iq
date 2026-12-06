@@ -155,7 +155,7 @@ export const ItemSpecSchema = z.strictObject({
   generator: GeneratorIdSchema,
   generatorVersion: z.number().int().min(1).max(10_000),
   seed: z.string().min(1).max(128),
-  params: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).default({}),
+  params: z.record(z.string(), z.unknown()).default({}),
 });
 
 export type ItemSpec = z.infer<typeof ItemSpecSchema>;
@@ -179,6 +179,11 @@ export const GeneratedPuzzleItemSchema = z.strictObject({
   solutionTrace: SolutionTraceSchema,
   complexity: z.number().min(0).max(1),
   expectedSeconds: z.number().int().min(1).max(600),
+  /**
+   * Server-only semantic data for the independent solver. It must never contain
+   * the correct option id and is never serialized into the client payload.
+   */
+  analysis: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type GeneratedPuzzleItem = z.infer<typeof GeneratedPuzzleItemSchema>;
@@ -190,8 +195,13 @@ export type PuzzleGenerator = {
   generate(spec: ItemSpec): GeneratedPuzzleItem;
 };
 
+export type SolverContext = {
+  spec: ItemSpec;
+  analysis?: Record<string, unknown> | undefined;
+};
+
 export type PuzzleSolver = {
-  solve(payload: ClientPuzzleItem): AnswerKey;
+  solve(payload: ClientPuzzleItem, context?: SolverContext): AnswerKey;
 };
 
 export function toClientItem(item: GeneratedPuzzleItem): ClientPuzzleItem {

@@ -53,6 +53,10 @@ picking, shuffling, boolean draws, and deterministic forks. Generators must not 
 Client payloads are `strictObject`s. An extra `answerKey`, `seed`, `difficulty`, `discrimination`,
 `theta`, or solution field fails parsing.
 
+Generated items may include a server-only `analysis` object for the independent solver. It is
+never serialized into the client payload. For Gf, analysis contains the eight visible cell models,
+the missing coordinate, and the six option models — never the correct option id.
+
 ## Canonicalization
 
 `core/canonical.ts` sorts object keys, rounds numbers to three decimals, normalizes negative zero,
@@ -83,17 +87,35 @@ complexity, and expected seconds. The bank target is 240 items per domain (1,200
 five difficulty bands. The bank is metadata only; answer keys are generated server-side when an
 item is served. Preselection and 2PL Fisher-information selection land with the IRT engine.
 
-## Planned generators
+## Gf progressive matrices
 
-| Generator     | Domain | Rule family                                                                | Answer             |
-| ------------- | ------ | -------------------------------------------------------------------------- | ------------------ |
-| `gf.matrix`   | Gf     | Constant, progression, Latin-square, XOR/union, rotation, count arithmetic | Choice             |
-| `gv.rotation` | Gv     | Mental rotation, mirror detection, silhouette                              | Choice             |
-| `gv.cube-net` | Gv     | Cube nets, face adjacency, orientation                                     | Choice             |
-| `gq.sequence` | Gq     | Visual rhythms, base-10 number patterns                                    | Choice             |
-| `gwm.span`    | Gwm    | Corsi-style tile recall                                                    | Tile sequence      |
-| `gwm.nback`   | Gwm    | Visual N-back blocks                                                       | Per-trial response |
-| `gs.match`    | Gs     | Timed symbol match-to-target                                               | Choice             |
+`gf.matrix` is implemented in `src/lib/puzzles/gf/`.
+
+- 3×3 matrices with one hidden cell.
+- Five attributes: shape, count, rotation, fill pattern, and size.
+- Each attribute has either a constant rule or a row/column sequence rule. Two or three
+  attributes vary; the rest stay constant.
+- Rotation is made visible on rotationally symmetric shapes by an orientation marker, never by
+  color.
+- Six options: the correct missing cell plus five single-attribute near-misses.
+- The independent solver evaluates the serialized rule set against the eight visible models and
+  counts matching options. It throws unless exactly one option matches.
+- The 10k-seed test checks schema validity, six unique options, exactly one match, no client
+  answer material, payload under 30 KB, and generation under 25 ms.
+- XOR/union superposition is a follow-up rule variant. It is not in the current bank; the first
+  slice intentionally uses rules that are visually unambiguous and independently verifiable.
+
+## Generator status
+
+| Generator     | Domain | Rule family                                                | Answer             | Status      |
+| ------------- | ------ | ---------------------------------------------------------- | ------------------ | ----------- |
+| `gf.matrix`   | Gf     | Constant and row/column sequence rules; rotation and count | Choice             | Implemented |
+| `gv.rotation` | Gv     | Mental rotation, mirror detection, silhouette              | Choice             | Planned     |
+| `gv.cube-net` | Gv     | Cube nets, face adjacency, orientation                     | Choice             | Planned     |
+| `gq.sequence` | Gq     | Visual rhythms, base-10 number patterns                    | Choice             | Planned     |
+| `gwm.span`    | Gwm    | Corsi-style tile recall                                    | Tile sequence      | Planned     |
+| `gwm.nback`   | Gwm    | Visual N-back blocks                                       | Per-trial response | Planned     |
+| `gs.match`    | Gs     | Timed symbol match-to-target                               | Choice             | Planned     |
 
 `gv.mirror` is reserved as a separate generator ID for mirror-only items if the combined
 rotation/mirror generator grows too large.
@@ -106,10 +128,9 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current core coverage: 42 tests across RNG determinism, canonicalization, strict contracts,
-answer-material rejection, duplicate-option detection, solver disagreement, sequence/n-back
-validation, and bank metadata.
+Current coverage: **47 tests** — 42 core tests plus the Gf generator/solver/bank suite. Gf adds a
+10,000-seed property run and a 240-item bank build.
 
-The next gate is 10k-seed property testing per generator: exactly one answer, unique options,
-valid scene schema, finite geometry, no color-only differences, payload under 30 KB, and
-generation under 10 ms on the target budget.
+The next gate is the same 10k-seed property suite for Gv, Gq, Gwm, and Gs: exactly one answer,
+unique options, valid scene schema, finite geometry, no color-only differences, payload under
+30 KB, and generation within the target budget.

@@ -27,6 +27,9 @@ All notable changes to this project are documented here. The format follows
 - Deterministic puzzle core: seeded RNG, strict typed scene graph, semantic fill/pattern tokens,
   canonical visual fingerprints, client/server contracts, independent-solver validation, bank
   metadata, and 42 core tests.
+- Gf progressive matrix generator with five attributes, row/column sequence rules, six-option
+  near-miss distractors, an independent rule solver, server-only analysis, a 240-item bank, and a
+  10,000-seed solvability suite.
 
 ### Planned
 
