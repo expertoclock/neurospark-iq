@@ -113,6 +113,7 @@ export function makeSequencePayload(): ClientPuzzleItem {
       sequenceLength: 4,
       presentationMs: 600,
       gapMs: 300,
+      stimulusTileIds: ['tile-1', 'tile-5', 'tile-9', 'tile-3'],
     },
   });
 }

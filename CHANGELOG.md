@@ -36,6 +36,10 @@ All notable changes to this project are documented here. The format follows
   independent re-fold solver, 10,000-seed suite, and a 120-item bank.
 - Gq sequence generator: visual rhythm cycles and base-10 number patterns, four-option
   near-miss distractors, independent next-term solver, 10,000-seed suite, and a 240-item bank.
+- Gwm working-memory generators: Corsi span and visual N-back with server-graded recall/responses,
+  20,000-seed suite, and a 240-item bank.
+- PR labeler switched to `pull_request` with a same-repo guard after GitHub began blocking
+  `pull_request_target` by default on public repositories.
 
 ### Planned
 

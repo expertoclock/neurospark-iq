@@ -105,6 +105,23 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 - XOR/union superposition is a follow-up rule variant. It is not in the current bank; the first
   slice intentionally uses rules that are visually unambiguous and independently verifiable.
 
+## Gwm working memory
+
+`gwm.span` and `gwm.nback` are implemented in `src/lib/puzzles/gwm/`.
+
+- Corsi-style span: 3×3–4×4 tile grid, unique glowing path, configurable presentation/gap timing,
+  and exact-order recall. The presented stimulus is necessarily visible to the client; the recall
+  answer is graded server-side.
+- Visual N-back: 10–14 symbol trials at n = 1–3, with controlled matches and lures. The client
+  receives trial scenes but never the response key.
+- The span solver verifies the presented stimulus matches the server analysis and returns the
+  recall sequence. The N-back solver derives responses from the symbol sequence and n.
+- 10,000 seeds per generator check valid answers, match/non-match coverage, no answer-key fields
+  in the client payload, payload under 30 KB, and generation under 25 ms.
+- A 240-item Gwm bank is generated.
+- Memory tasks are self-administered: a user who records the stimulus can replay it. This is
+  documented rather than hidden; validity heuristics still flag implausible timing patterns.
+
 ## Gq visual rhythms and base-10 number patterns
 
 `gq.sequence` is implemented in `src/lib/puzzles/gq/`.
@@ -165,8 +182,8 @@ item is served. Preselection and 2PL Fisher-information selection land with the 
 | `gv.mirror`   | Gv     | Mirror detection                                           | Choice             | Implemented |
 | `gv.cube-net` | Gv     | Cube nets, face adjacency, orientation                     | Choice             | Implemented |
 | `gq.sequence` | Gq     | Visual rhythms, base-10 number patterns                    | Choice             | Implemented |
-| `gwm.span`    | Gwm    | Corsi-style tile recall                                    | Tile sequence      | Planned     |
-| `gwm.nback`   | Gwm    | Visual N-back blocks                                       | Per-trial response | Planned     |
+| `gwm.span`    | Gwm    | Corsi-style tile recall                                    | Tile sequence      | Implemented |
+| `gwm.nback`   | Gwm    | Visual N-back blocks                                       | Per-trial response | Implemented |
 | `gs.match`    | Gs     | Timed symbol match-to-target                               | Choice             | Planned     |
 
 `gv.rotation` may emit rotation or silhouette mode items. `gv.mirror` is a separate generator
@@ -180,10 +197,9 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **64 tests** — core, Gf, Gv rotation/mirror, Gv cube nets, and Gq sequences.
-Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net seeds, and
-10,000 mixed Gq seeds.
+Current coverage: **70 tests** — core, Gf, Gv rotation/mirror, Gv cube nets, Gq sequences, and Gwm
+span/N-back. Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net
+seeds, 10,000 Gq seeds, 10,000 span seeds, and 10,000 N-back seeds.
 
-The next gates are Gwm and Gs: exactly one answer, unique options, valid scene schema, finite
-geometry, no color-only differences, payload under 30 KB, and generation within the target
-budget.
+The next gate is Gs speed: server-authoritative timing, unique targets, valid scene schema,
+payload under 30 KB, and 10,000-seed coverage.

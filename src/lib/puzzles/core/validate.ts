@@ -92,6 +92,14 @@ function validateAnswerForInteraction(
       errors.push('Sequence tile IDs must be unique.');
     }
 
+    if (interaction.stimulusTileIds.length !== interaction.sequenceLength) {
+      errors.push('Stimulus sequence length does not match sequenceLength.');
+    }
+
+    if (interaction.stimulusTileIds.some((tileId) => !tileIds.has(tileId))) {
+      errors.push('Stimulus sequence references an unknown tile.');
+    }
+
     if (answer.kind !== 'sequence') {
       errors.push('Expected a sequence answer.');
       return;

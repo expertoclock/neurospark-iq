@@ -17,10 +17,11 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 2 puzzle engine. The deterministic core, Gf matrices, the full Gv domain, and
-> Gq visual/number sequences are implemented; Gwm, Gs, IRT scoring, and the playable UI remain.
-> The current app is a visual scaffold with a working SQLite schema, demo leaderboard seed,
-> full/lite Docker stacks, and verified Gf/Gv/Gq generators, not yet a playable assessment.
+> **Status:** Phase 2 puzzle engine. The deterministic core, Gf matrices, the full Gv domain, Gq
+> sequences, and Gwm working-memory tasks are implemented; Gs, IRT scoring, and the playable UI
+> remain. The current app is a visual scaffold with a working SQLite schema, demo leaderboard
+> seed, full/lite Docker stacks, and verified Gf/Gv/Gq/Gwm generators, not yet a playable
+> assessment.
 
 ---
 
