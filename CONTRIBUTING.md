@@ -42,7 +42,8 @@ pnpm build
 ```
 
 UI changes also need mobile and desktop Playwright coverage once E2E exists. Docker changes need
-`docker compose config -q` and the lite smoke test.
+`docker compose config -q` and the lite smoke test (`make docker-test`). See
+[`docs/DOCKER.md`](docs/DOCKER.md).
 
 ## Pull request checklist
 

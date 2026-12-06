@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/clean-standalone-env.mjs",
     "prestart": "node scripts/prepare-standalone.mjs",
     "start": "node scripts/start-standalone.mjs",
     "start:next": "next start",

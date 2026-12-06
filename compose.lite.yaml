@@ -1,0 +1,9 @@
+name: neurospark-iq
+
+include:
+  - compose.app.yaml
+
+services:
+  web:
+    environment:
+      LLM_ENABLED: 'false'
