@@ -45,6 +45,12 @@ All notable changes to this project are documented here. The format follows
 - IRT 2PL psychometric engine: fixed-grid EAP, posterior SE and 95% intervals,
   Fisher-information CAT with exact mode quotas and seeded top-five jitter, demo norms,
   validity-aware CI widening, versioned scoring, and 26 engine tests.
+- Anonymous assessment API: HMAC profile cookie, origin checks, in-memory rate limits, adaptive
+  attempt serving, server-authoritative timing, transactional idempotent grading, completion
+  scoring, profile export/delete, and 31 API tests.
+- Pino JSON request logging with request ids and cookie/authorization redaction.
+- Attempt snapshots now persist generated spec params, solver analysis, and expected seconds so
+  grading never depends on regenerating a puzzle.
 
 ### Planned
 

@@ -85,8 +85,9 @@ Domain generators must ship their own solver and a 10k-seed property test once i
 `core/bank.ts` defines the bank entry contract: item spec, difficulty `b`, discrimination `a`,
 complexity, and expected seconds. The bank target is 240 items per domain (1,200 total) across
 five difficulty bands. The bank is metadata only; answer keys are generated server-side when an
-item is served. Fisher-information selection and domain quotas are implemented in
-[`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md).
+item is served. Served snapshots also persist the generated spec params, solver analysis, and
+expected seconds, so grading is independent of later generator changes. Fisher-information
+selection and domain quotas are implemented in [`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md).
 
 ## Gf progressive matrices
 
@@ -114,8 +115,8 @@ item is served. Fisher-information selection and domain quotas are implemented i
 - Distractors are the same base glyph with different rotations or mirror states, maximizing
   perceptual similarity.
 - The independent solver compares canonical glyph models and requires exactly one exact match.
-- The item carries `timeLimitMs`; the assessment API will treat server elapsed time as
-  authoritative and reject late answers.
+- The item carries `timeLimitMs`; the assessment API treats server elapsed time as authoritative
+  and records late answers as timeouts.
 - 10,000 seeds check exactly one match, six unique option scenes, no answer-key leakage, payload
   under 30 KB, and generation under 25 ms.
 - A 240-item Gs bank is generated.
@@ -212,11 +213,13 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **101 tests** — all five domain generators, the deterministic core, and the IRT
-2PL psychometric engine. Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds,
-10,000 cube-net seeds, 10,000 Gq seeds, 10,000 span seeds, 10,000 N-back seeds, and 10,000 Gs
-seeds. Each domain builds a 240-item bank (Gv has 240 rotation/mirror plus 120 cube-net items).
+Current coverage: **132 tests** — all five domain generators, the deterministic core, the IRT 2PL
+psychometric engine, and the assessment API. Property coverage is 10,000 Gf seeds, 20,000
+rotation/mirror seeds, 10,000 cube-net seeds, 10,000 Gq seeds, 10,000 span seeds, 10,000 N-back
+seeds, and 10,000 Gs seeds. Each domain builds a 240-item bank (Gv has 240 rotation/mirror plus
+120 cube-net items).
 
-The next gate is the assessment API: anonymous ownership, server-authoritative timing, idempotent
-grading, adaptive item serving, and persistence of the versioned score. Scoring details are in
-[`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md).
+The API is implemented: anonymous ownership, server-authoritative timing, idempotent grading,
+adaptive item serving, and persistence of the versioned score. Scoring details are in
+[`PSYCHOMETRICS.md`](PSYCHOMETRICS.md); the HTTP contract is in [`API.md`](API.md). The next gate
+is the playable UI and results experience.

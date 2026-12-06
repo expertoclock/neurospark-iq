@@ -56,6 +56,15 @@ function validateAnswerForInteraction(
   answer: AnswerKey,
   errors: string[],
 ): void {
+  errors.push(...answerInteractionErrors(payload, answer));
+}
+
+/**
+ * Validate a submitted answer against the interaction it belongs to. This is
+ * used by the assessment API to reject malformed responses before grading.
+ */
+export function answerInteractionErrors(payload: ClientPuzzleItem, answer: AnswerKey): string[] {
+  const errors: string[] = [];
   const interaction = payload.interaction;
 
   if (interaction.kind === 'choice' || interaction.kind === 'speed') {
@@ -75,14 +84,14 @@ function validateAnswerForInteraction(
 
     if (answer.kind !== 'choice') {
       errors.push(`Expected a choice answer for ${interaction.kind} interaction.`);
-      return;
+      return errors;
     }
 
     if (!ids.has(answer.optionId)) {
       errors.push('Answer option ID does not exist in the interaction.');
     }
 
-    return;
+    return errors;
   }
 
   if (interaction.kind === 'sequence') {
@@ -102,7 +111,7 @@ function validateAnswerForInteraction(
 
     if (answer.kind !== 'sequence') {
       errors.push('Expected a sequence answer.');
-      return;
+      return errors;
     }
 
     if (answer.tileIds.length !== interaction.sequenceLength) {
@@ -113,19 +122,21 @@ function validateAnswerForInteraction(
       errors.push('Sequence answer references an unknown tile.');
     }
 
-    return;
+    return errors;
   }
 
   if (interaction.kind === 'nback') {
     if (answer.kind !== 'nback') {
       errors.push('Expected an n-back answer.');
-      return;
+      return errors;
     }
 
     if (answer.responses.length !== interaction.trials.length) {
       errors.push('N-back response count does not match the trial count.');
     }
   }
+
+  return errors;
 }
 
 export function validateGeneratedItem(

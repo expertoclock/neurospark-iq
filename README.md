@@ -17,10 +17,11 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 2 psychometrics. All five visual domains and the IRT 2PL scoring engine are
-> implemented with 101 tests; the assessment API and playable UI remain. The current app is a
-> visual scaffold with a working SQLite schema, demo leaderboard seed, full/lite Docker stacks,
-> and a verified five-domain puzzle and scoring engine, not yet a playable assessment.
+> **Status:** Phase 3 assessment API. All five visual domains, the IRT 2PL scoring engine, and the
+> server-authoritative assessment loop are implemented with 132 tests; the playable UI, reports,
+> leaderboard, and local AI coach remain. The current app is a visual scaffold with a working
+> SQLite schema, demo leaderboard seed, full/lite Docker stacks, and a verified end-to-end
+> assessment API, not yet a playable assessment.
 
 ---
 
@@ -79,6 +80,13 @@ make docker-test # build, start, and health-check the lite stack
 See [`docs/DOCKER.md`](docs/DOCKER.md) for the topology, permission chain, model pull, GPU
 override, and troubleshooting, and [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for the measured
 CPU model latency.
+
+### Assessment API
+
+The anonymous profile, adaptive attempt, answer, completion, export, and delete routes are
+documented in [`docs/API.md`](docs/API.md). The API is server-authoritative: it owns item
+selection, timing, grading, score persistence, and the answer keys. A client only receives the
+current scene and interaction metadata.
 
 ## Stack
 

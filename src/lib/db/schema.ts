@@ -1,7 +1,10 @@
 import { relations } from 'drizzle-orm';
 import { index, integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
-export const AGE_GROUPS = ['kids', 'teens', 'adults', 'seniors'] as const;
+import { AGE_GROUPS } from '@/lib/constants';
+
+export { AGE_GROUPS };
+
 export const TEST_MODES = ['quick', 'standard', 'deep'] as const;
 export const DOMAIN_CODES = ['Gf', 'Gv', 'Gq', 'Gwm', 'Gs'] as const;
 export const LEADERBOARD_DOMAINS = ['overall', ...DOMAIN_CODES] as const;
@@ -88,11 +91,14 @@ export const attemptItems = sqliteTable(
     generator: text('generator').notNull(),
     generatorVersion: integer('generator_version').notNull(),
     seed: text('seed').notNull(),
+    params: text('params', { mode: 'json' }).$type<JsonRecord>().notNull().default({}),
     difficulty: real('difficulty').notNull(),
     discrimination: real('discrimination').notNull(),
     payload: text('payload', { mode: 'json' }).$type<JsonRecord>().notNull(),
     answerKey: text('answer_key', { mode: 'json' }).$type<JsonRecord>().notNull(),
     solutionTrace: text('solution_trace', { mode: 'json' }).$type<JsonRecord>(),
+    analysis: text('analysis', { mode: 'json' }).$type<JsonRecord>(),
+    expectedSeconds: integer('expected_seconds').notNull().default(20),
     response: text('response', { mode: 'json' }).$type<JsonRecord>(),
     correct: integer('correct', { mode: 'boolean' }),
     latencyMs: integer('latency_ms'),

@@ -49,32 +49,33 @@ backend network. The web app does not wait for the model pull. The lite path
 
 ## Data model (v1)
 
-| Table                 | Purpose                                                                         |
-| --------------------- | ------------------------------------------------------------------------------- |
-| `profiles`            | Anonymous player identity, avatar, age bracket, leaderboard opt-in              |
-| `attempts`            | Mode, status, timing, final θ/SE/IQ/CI, tier, archetype, validity, norm version |
-| `attempt_items`       | Served item snapshot, server-only answer key, response, latency, θ before/after |
-| `leaderboard_entries` | Overall and per-domain rankings; synthetic rows are marked                      |
-| `norm_sets`           | Versioned demo/collected norm parameters by domain and age bracket              |
-| `ai_events`           | LLM/report latency and status without prompts or PII                            |
-| `app_meta`            | Health probe, demo seed version, and engine metadata                            |
+| Table                 | Purpose                                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `profiles`            | Anonymous player identity, avatar, age bracket, leaderboard opt-in                                                 |
+| `attempts`            | Mode, status, timing, final θ/SE/IQ/CI, tier, archetype, validity, norm version                                    |
+| `attempt_items`       | Served item snapshot, generated params, solver analysis, server-only answer key, response, latency, θ before/after |
+| `leaderboard_entries` | Overall and per-domain rankings; synthetic rows are marked                                                         |
+| `norm_sets`           | Versioned demo/collected norm parameters by domain and age bracket                                                 |
+| `ai_events`           | LLM/report latency and status without prompts or PII                                                               |
+| `app_meta`            | Health probe, demo seed version, and engine metadata                                                               |
 
 IDs are UUID text, timestamps are epoch milliseconds, and JSON columns are validated with Zod at
 the boundary. SQLite runs in WAL mode with `busy_timeout=5000` and `foreign_keys=ON`. The demo
 seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 domain rows each
 (3,600 leaderboard rows total).
 
-## Planned data flow
+## Assessment flow (v1)
 
 1. Browser creates an anonymous profile (HMAC cookie) and starts an attempt.
-2. Server selects an item from the bank, stores the answer key, and sends only the scene,
-   options, interaction type, and timing metadata.
-3. Browser submits a response; server grades it in a transaction, updates EAP θ/SE, and selects
-   the next item using Fisher information plus domain quotas.
-4. On completion, the server computes the final θ, age-normed estimate, CI, percentiles, tier,
-   archetype, and validity, then persists the result.
-5. Results render from stored data. The AI report/hint routes stream structured JSON, with a
-   deterministic template fallback.
+2. Server selects an item from the bank, stores the generated params, answer key, analysis, and
+   timing, and sends only the scene, options, interaction type, and timing metadata.
+3. Browser submits a response; server validates it, grades it with the independent solver in a
+   transaction, updates EAP θ/SE, and selects the next item using Fisher information plus domain
+   quotas. Duplicate submissions return the stored state without advancing.
+4. On completion, the server computes the final θ, demo-normed estimate, CI, percentile, tier,
+   domain indices, and validity, then persists the versioned result.
+5. Results render from stored data. The AI report/hint routes are planned; they will stream
+   structured JSON with a deterministic template fallback.
 
 ## Non-goals for v1
 
@@ -91,4 +92,5 @@ seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 dom
 - [`docs/PUZZLE_ENGINE.md`](docs/PUZZLE_ENGINE.md) — deterministic scene graph, contracts,
   validation, and bank.
 - [`docs/PSYCHOMETRICS.md`](docs/PSYCHOMETRICS.md) — 2PL model, EAP, CAT, demo norms, validity.
+- [`docs/API.md`](docs/API.md) — profile cookie, attempt lifecycle, timing, idempotency, errors.
 - `docs/LLM.md` — added as its phase lands.

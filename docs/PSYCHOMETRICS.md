@@ -72,6 +72,14 @@ The top-five jitter reduces item exposure while remaining deterministic for a fi
 The current engine does not implement cross-attempt exposure control, item pooling, or content
 balancing beyond domain quotas.
 
+## Server-authoritative timing
+
+The assessment API stores `servedAt` when an item is created and computes latency on submission.
+Timed items allow a one-second transport grace. A late answer is recorded as a timeout, scored
+incorrect, and does not have its content graded. Calm mode disables the hard timeout, so calm-mode
+speed items must not be interpreted as a timed processing-speed score. See
+[`API.md`](API.md) for the endpoint contract.
+
 ## Scoring and reporting
 
 - **Full-scale θ:** all scored responses pooled under one 2PL dimension, then EAP.
