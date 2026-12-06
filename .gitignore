@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js
+.next/
+out/
+build/
+.turbo/
+.vercel/
+
+# tests and coverage
+coverage/
+playwright-report/
+test-results/
+.playwright/
+
+# local data and secrets
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+backups/
+
+# logs and caches
+*.log
+pnpm-debug.log*
+.eslintcache
+*.tsbuildinfo
+
+# editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# husky internals
+.husky/_/
+
+# generated local artifacts
+docs/images/*.tmp.png

@@ -1,0 +1,91 @@
+# NeuroSpark IQ
+
+**Visual adaptive cognitive assessment with a deterministic puzzle engine and a local LLM.**
+
+NeuroSpark IQ is a mobile-first web app that measures five visual cognitive domains with
+procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and uses a bundled
+small language model for optional coaching. Every scored answer is graded by deterministic
+code, never by the model.
+
+> **Status:** Phase 1 foundation. The assessment engine, Docker stack, and UI are being built
+> in vertical slices. The current app is a visual scaffold, not yet a playable assessment.
+
+---
+
+## Why this exists
+
+Most online IQ tests are either text-heavy quizzes or opaque score generators. NeuroSpark IQ is
+an attempt to make a serious psychometric-style assessment feel like a clean, tactile game:
+huge visual puzzles, honest confidence intervals, and no clinical theater.
+
+## Planned experience
+
+- **Five visual domains:** fluid reasoning, visual-spatial processing, pattern/sequence logic,
+  working memory, and processing speed.
+- **Three adaptive modes:** Quick Spark (12 items), Standard (25), Deep Cognitive Pro (40).
+- **IRT 2PL scoring:** ability estimate, standard error, 95% confidence interval, age-normed
+  estimate, percentile, tier, and archetype.
+- **Deterministic SVG engine:** every scored puzzle is generated and solved by verifiable code.
+- **Local AI coach:** `lfm3:1.7b` via Ollama for age-adapted reports, hints, and an optional
+  bonus round — with a deterministic template fallback that always works.
+- **Visual-first UI:** giant answer tiles, keyboard shortcuts, calm mode, sound, colorblind-safe
+  patterns, kids theme, and an installable PWA.
+- **Honest analytics:** gauge, bell curve, domain radar, adaptive trajectory, speed/accuracy
+  profile, history, and a leaderboard with clearly marked demo data.
+
+## Quick start (development)
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+The Docker stack, SQLite database, and model bootstrap are added in the next Phase 1 slices.
+The planned one-command flow is:
+
+```bash
+cp .env.example .env   # then set a real APP_SECRET
+make up                # app + SQLite + Ollama + model pull
+make up-lite           # app + SQLite only, no model
+```
+
+## Stack
+
+| Layer      | Choice                                                     |
+| ---------- | ---------------------------------------------------------- |
+| Framework  | Next.js 16.5 (App Router, Turbopack, standalone)           |
+| UI         | React 19.3, Tailwind CSS 4.3, shadcn/Radix, Lucide, Motion |
+| Language   | TypeScript 5.9, strict mode                                |
+| State      | Zustand (settings), server-authoritative attempts          |
+| Validation | Zod 4                                                      |
+| Database   | Drizzle ORM + libSQL/SQLite (WAL)                          |
+| AI         | Vercel AI SDK 7 + `ai-sdk-ollama` + Ollama                 |
+| Tests      | Vitest 5, Playwright, axe                                  |
+| Runtime    | Node 22 Alpine, non-root, 2 vCPU/4 GB target               |
+
+## Scientific posture
+
+NeuroSpark IQ is **not** a clinical assessment and is not affiliated with Pearson, WAIS, WISC,
+or Raven’s Progressive Matrices. Version 1 uses **demo norms** that are clearly labeled in the
+UI. Scores are estimates with confidence intervals, not diagnoses. Do not use them for medical,
+educational-placement, hiring, or eligibility decisions.
+
+The psychometric design is documented in [`ARCHITECTURE.md`](ARCHITECTURE.md) and will grow into
+`docs/PSYCHOMETRICS.md` as the engine lands.
+
+## Repository guardrails
+
+Every session and contribution follows [`AGENTS.md`](AGENTS.md): deterministic grading, no
+client-side answer keys, mobile-first accessibility, honest norms, and a 2 vCPU Docker budget.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Security reports go through GitHub’s private
+vulnerability reporting; see [`SECURITY.md`](SECURITY.md).
+
+## License
+
+MIT for the application code. The default model, `lfm3:1.7b`, is licensed separately under the
+**LFM Open License v1.0**; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
