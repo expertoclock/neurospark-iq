@@ -30,6 +30,8 @@ All notable changes to this project are documented here. The format follows
 - Gf progressive matrix generator with five attributes, row/column sequence rules, six-option
   near-miss distractors, an independent rule solver, server-only analysis, a 240-item bank, and a
   10,000-seed solvability suite.
+- Gv spatial generators: chiral polygon rotation/mirror/silhouette items, five distractors,
+  independent geometric congruence solver, 20,000-seed suite, and a 240-item bank.
 
 ### Planned
 
