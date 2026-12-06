@@ -21,6 +21,9 @@ All notable changes to this project are documented here. The format follows
 - Compose app/LLM modules, lite mode, dev source mounts, GPU override, Ollama model bootstrap,
   health checks, resource limits, and the Makefile workflow.
 - SQLite snapshot backups and a CPU LLM benchmark command, with measured `lfm3:1.7b` latency.
+- GitHub Actions for quality, Docker CI, multi-arch GHCR publishing, CodeQL, Lighthouse, release,
+  and PR labeling; Dependabot, issue forms, PR template, CODEOWNERS, social preview, and the
+  badges playbook.
 
 ### Planned
 

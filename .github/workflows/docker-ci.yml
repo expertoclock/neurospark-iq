@@ -1,0 +1,110 @@
+name: Docker CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: docker-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  security-events: write
+
+env:
+  HUSKY: '0'
+  NEXT_TELEMETRY_DISABLED: '1'
+  APP_SECRET: ci-only-not-a-real-secret-0123456789abcdef
+
+jobs:
+  docker:
+    name: Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Create CI environment
+        run: |
+          cp .env.example .env
+          sed -i "s|^APP_SECRET=.*|APP_SECRET=${APP_SECRET}|" .env
+
+      - name: Hadolint
+        uses: hadolint/hadolint-action@v3.5.0
+        with:
+          dockerfile: Dockerfile
+          failure-threshold: error
+
+      - name: Validate compose files
+        run: |
+          docker compose -f compose.yaml config -q
+          docker compose -f compose.lite.yaml config -q
+          docker compose -f compose.yaml -f compose.dev.yaml config -q
+          docker compose -f compose.yaml -f compose.gpu.yaml config -q
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build web image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: runner
+          load: true
+          tags: neurospark-iq:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: neurospark-iq:ci
+          format: sarif
+          output: trivy-results.sarif
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '0'
+
+      - name: Upload Trivy SARIF
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: trivy-results.sarif
+          category: trivy-image
+
+      - name: Lite smoke test
+        run: |
+          set -euo pipefail
+          docker compose -f compose.lite.yaml up -d --build
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/api/health >/tmp/health.json; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Health check did not become ready."
+            docker compose -f compose.lite.yaml ps -a
+            exit 1
+          fi
+          cat /tmp/health.json
+          grep -q '"status":"ok"' /tmp/health.json
+          grep -q '"writable":true' /tmp/health.json
+
+      - name: Compose logs on failure
+        if: failure()
+        run: docker compose -f compose.lite.yaml logs --tail=200
+
+      - name: Clean up
+        if: always()
+        run: docker compose -f compose.lite.yaml down -v || true

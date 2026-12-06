@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and show & tell
+    url: https://github.com/expertoclock/neurospark-iq/discussions
+    about: Ask a question, share a build, or propose a broad idea.
+  - name: Report a security vulnerability
+    url: https://github.com/expertoclock/neurospark-iq/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue.
+  - name: Read the architecture
+    url: https://github.com/expertoclock/neurospark-iq/blob/main/ARCHITECTURE.md
+    about: Understand the engine, data model, and runtime before proposing a large change.

@@ -1,0 +1,66 @@
+name: Feature request
+description: Propose a product, psychometric, accessibility, AI, or DevOps improvement.
+title: '[feature] '
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the user problem. Visual-first, mobile-first, and honest psychometrics are the
+        default constraints.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: Who is struggling, and in what situation?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the interaction, visuals, data flow, or scoring impact.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - Psychometrics / scoring
+        - Puzzle engine
+        - Local AI
+        - UI / interaction
+        - Accessibility
+        - Data / privacy
+        - Docker / DevOps
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      placeholder: What else did you consider, and why is this better?
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and honesty check
+      description: Could this create clinical claims, privacy risk, answer-key leakage, or a 2 vCPU budget problem?
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not require a clinical or high-stakes claim.
+          required: true
+        - label: This can be built and verified in one vertical slice.
+          required: true
