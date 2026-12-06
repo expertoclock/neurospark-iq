@@ -116,6 +116,7 @@ const sequenceInteractionSchema = z.strictObject({
   sequenceLength: z.number().int().min(2).max(12),
   presentationMs: z.number().int().min(200).max(2_000),
   gapMs: z.number().int().min(0).max(1_000),
+  stimulusTileIds: z.array(z.string().min(1).max(80)).min(2).max(12),
 });
 
 const nbackInteractionSchema = z.strictObject({
