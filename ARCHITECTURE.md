@@ -77,6 +77,16 @@ seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 dom
 5. Results render from stored data. The AI report/hint routes are planned; they will stream
    structured JSON with a deterministic template fallback.
 
+## Client routes
+
+- `/` renders the static landing page.
+- `/onboarding` creates or reuses the anonymous profile and starts an attempt.
+- `/play/[id]` server-loads the owned attempt for first paint, then runs the interaction client.
+- `/results/[id]` server-loads the stored result and renders the score ledger.
+
+Mutations still go through the API. The server pages read the signed cookie and the same owned
+attempt directly, avoiding a client loading round-trip.
+
 ## Non-goals for v1
 
 - Multi-replica deployment or horizontal scaling.
@@ -93,4 +103,5 @@ seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 dom
   validation, and bank.
 - [`docs/PSYCHOMETRICS.md`](docs/PSYCHOMETRICS.md) — 2PL model, EAP, CAT, demo norms, validity.
 - [`docs/API.md`](docs/API.md) — profile cookie, attempt lifecycle, timing, idempotency, errors.
+- [`docs/UI.md`](docs/UI.md) — play/result routes, interactions, visual system, known gaps.
 - `docs/LLM.md` — added as its phase lands.

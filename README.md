@@ -17,11 +17,10 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 3 assessment API. All five visual domains, the IRT 2PL scoring engine, and the
-> server-authoritative assessment loop are implemented with 132 tests; the playable UI, reports,
-> leaderboard, and local AI coach remain. The current app is a visual scaffold with a working
-> SQLite schema, demo leaderboard seed, full/lite Docker stacks, and a verified end-to-end
-> assessment API, not yet a playable assessment.
+> **Status:** Phase 4 playable UI. The five visual domains, IRT scoring, assessment API, and the
+> onboarding → play → result flow are implemented with 136 tests; reports, leaderboard, history,
+> E2E coverage, and the local AI coach remain. The app is now playable end-to-end, with demo norms
+> and clearly labeled experimental domain indices.
 
 ---
 
@@ -31,19 +30,22 @@ Most online IQ tests are either text-heavy quizzes or opaque score generators. N
 an attempt to make a serious psychometric-style assessment feel like a clean, tactile game:
 huge visual puzzles, honest confidence intervals, and no clinical theater.
 
-## Planned experience
+## Experience roadmap
 
 - **Five visual domains:** fluid reasoning, visual-spatial processing, pattern/sequence logic,
   working memory, and processing speed.
 - **Three adaptive modes:** Quick Spark (12 items), Standard (25), Deep Cognitive Pro (40).
-- **IRT 2PL scoring:** ability estimate, standard error, 95% confidence interval, age-normed
-  estimate, percentile, tier, and archetype.
+- **IRT 2PL scoring:** ability estimate, standard error, 95% confidence interval, demo-normed
+  estimate, percentile, tier, and experimental domain indices.
 - **Deterministic SVG engine:** every scored puzzle is generated and solved by verifiable code.
-- **Local AI coach:** `lfm3:1.7b` via Ollama for age-adapted reports, hints, and an optional
+- **Playable client:** avatar/age onboarding, mode and calm-mode selection, five puzzle
+  interactions, server-authoritative timing, and a result screen with interval, tier, domain
+  snapshot, validity note, and data download/delete.
+- **Local AI coach (next):** `lfm3:1.7b` via Ollama for age-adapted reports, hints, and an optional
   bonus round — with a deterministic template fallback that always works.
-- **Visual-first UI:** giant answer tiles, keyboard shortcuts, calm mode, sound, colorblind-safe
-  patterns, kids theme, and an installable PWA.
-- **Honest analytics:** gauge, bell curve, domain radar, adaptive trajectory, speed/accuracy
+- **Visual-first UI:** giant answer tiles, keyboard shortcuts, calm mode, colorblind-safe shape and
+  pattern differences, kids theme, system dark theme, and an installable PWA (next).
+- **Honest analytics (next):** gauge, bell curve, domain radar, adaptive trajectory, speed/accuracy
   profile, history, and a leaderboard with clearly marked demo data.
 
 ## Quick start (development)
@@ -57,6 +59,15 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000). The seed creates a clearly marked synthetic
 leaderboard cohort so the ranking UI has data before real attempts exist.
+
+The playable flow is:
+
+1. `/onboarding` — pick an avatar and age group, then a mode and calm-mode preference.
+2. `/play/[id]` — the server loads the owned attempt; the client runs the puzzle interaction.
+3. `/results/[id]` — the server loads the stored score and the client renders the result ledger.
+
+`pnpm db:migrate` applies the attempt-snapshot migrations. The API contract is documented in
+[`docs/API.md`](docs/API.md); UI behavior and known gaps are in [`docs/UI.md`](docs/UI.md).
 
 ### Docker
 

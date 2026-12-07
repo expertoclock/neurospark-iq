@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 
 import { SITE } from '@/lib/constants';
 
+import { ThemeSync } from '@/components/theme-sync';
+
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -50,7 +52,10 @@ type RootLayoutProps = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">
+        <ThemeSync />
+        {children}
+      </body>
     </html>
   );
 }

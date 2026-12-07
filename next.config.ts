@@ -49,6 +49,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   typedRoutes: true,
+  devIndicators: false,
   images: {
     unoptimized: true,
   },

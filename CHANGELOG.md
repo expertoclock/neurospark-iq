@@ -51,6 +51,11 @@ All notable changes to this project are documented here. The format follows
 - Pino JSON request logging with request ids and cookie/authorization redaction.
 - Attempt snapshots now persist generated spec params, solver analysis, and expected seconds so
   grading never depends on regenerating a puzzle.
+- Playable visual client: avatar/age onboarding, mode and calm-mode selection, scene renderer,
+  choice/speed/span/N-back interactions, server-loaded play and result pages, result ledger,
+  OS-dark and kids palettes, and profile download/delete actions.
+- Client copy/format tests for percentile labels, durations, instruction coverage, validity copy,
+  and product metadata.
 
 ### Planned
 
