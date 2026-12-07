@@ -121,6 +121,9 @@ export default function HomePage() {
           <a className="hover:text-ink transition-colors" href="#how-it-works">
             How it works
           </a>
+          <Link className="hover:text-ink transition-colors" href="/leaderboard">
+            Leaderboard
+          </Link>
           <a className="hover:text-ink transition-colors" href="#science">
             Science
           </a>
@@ -374,7 +377,12 @@ export default function HomePage() {
           <p>
             © {new Date().getFullYear()} {SITE.name}. Built for curiosity, not diagnosis.
           </p>
-          <p>Demo norms · Not a clinical assessment</p>
+          <p>
+            Demo norms · Not a clinical assessment ·{' '}
+            <Link className="hover:text-ink underline underline-offset-4" href="/leaderboard">
+              Leaderboard
+            </Link>
+          </p>
         </div>
       </footer>
     </div>

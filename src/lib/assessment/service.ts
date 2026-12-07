@@ -16,6 +16,7 @@ import {
   DOMAIN_CODES,
   attemptItems,
   attempts,
+  leaderboardEntries,
   profiles,
   type Attempt,
   type AttemptItem,
@@ -62,6 +63,7 @@ import type {
   SubmitFeedback,
 } from './dto';
 import { withKeyLock } from './lock';
+import { syncLeaderboardForCompletion } from './leaderboard';
 
 export type {
   AssessmentResultDto,
@@ -721,7 +723,7 @@ export async function submitAnswer(
 
       if (answeredItems >= MODE_PLANS[attempt.mode].totalItems) {
         const profileRows = await tx
-          .select({ ageGroup: profiles.ageGroup })
+          .select()
           .from(profiles)
           .where(eq(profiles.id, attempt.profileId))
           .limit(1);
@@ -778,6 +780,15 @@ export async function submitAnswer(
           })
           .where(eq(attempts.id, attempt.id));
 
+        await syncLeaderboardForCompletion(tx, {
+          profile,
+          attemptId: attempt.id,
+          mode: attempt.mode,
+          fullScale: score.fullScale,
+          domains,
+          now,
+        });
+
         return {
           ...buildState(completedAttempt, updatedItems),
           feedback,
@@ -831,6 +842,18 @@ export type ProfileExport = {
       response: JsonRecord | null;
     }>;
   }>;
+  readonly leaderboard: Array<{
+    id: string;
+    mode: string;
+    domain: string;
+    iq: number;
+    percentile: number;
+    tier: string;
+    domainIndex: number | null;
+    domainPercentile: number | null;
+    isSynthetic: boolean;
+    createdAt: number;
+  }>;
 };
 
 export async function getProfileExport(
@@ -849,6 +872,11 @@ export async function getProfileExport(
     .from(attempts)
     .where(eq(attempts.profileId, profileId))
     .orderBy(desc(attempts.startedAt));
+  const leaderboardRows = await db
+    .select()
+    .from(leaderboardEntries)
+    .where(eq(leaderboardEntries.profileId, profileId))
+    .orderBy(desc(leaderboardEntries.createdAt));
   const exportedAttempts: ProfileExport['attempts'] = [];
 
   for (const attempt of attemptRows) {
@@ -879,5 +907,17 @@ export async function getProfileExport(
     exportedAt: new Date(options.now ?? Date.now()).toISOString(),
     profile: toProfileDto(profile),
     attempts: exportedAttempts,
+    leaderboard: leaderboardRows.map((row) => ({
+      id: row.id,
+      mode: row.mode,
+      domain: row.domain,
+      iq: row.iq,
+      percentile: row.percentile,
+      tier: row.tier,
+      domainIndex: row.domainIndex,
+      domainPercentile: row.domainPercentile,
+      isSynthetic: row.isSynthetic,
+      createdAt: row.createdAt,
+    })),
   };
 }

@@ -12,6 +12,8 @@ graph; the API owns selection, timing, and grading.
 | `/onboarding`   | Client wizard; reuses an existing profile or creates one             |
 | `/play/[id]`    | Server-loads the owned attempt, then hydrates the interaction client |
 | `/results/[id]` | Server-loads the stored result, then renders the result ledger       |
+| `/leaderboard`  | Server-rendered demo rankings with mode/age/board filters            |
+| `/history`      | Server-loads the owned attempt ledger                                |
 
 Server pages read the signed profile cookie and load the attempt directly from SQLite for first
 paint. Mutations still go through the API, so origin checks, rate limits, grading, and idempotency
@@ -63,6 +65,28 @@ stay in one place.
 - Download and delete actions for the anonymous profile.
 - Explicit note when calm mode was used, because speed items were untimed.
 
+## Leaderboard
+
+- Server-rendered filters for mode, age group, and board (overall plus five domain indices).
+- Top three podium plus a ranked list.
+- Synthetic demo entries carry a visible `Demo` badge; real entries appear only after an opt-in
+  attempt.
+- Best-score policy per profile/mode/board; ties use percentile, then earlier entry.
+- Public read route; no profile IDs or attempt IDs are exposed.
+- The page states that the cohort is synthetic and the norms are demo-only.
+
+## History
+
+- Server-loaded attempt ledger for the signed profile, newest first.
+- Completed cards show IQ, percentile, tier, duration, validity, θ/SE, and a result link.
+- In-progress cards show answered/total and a resume link; abandoned runs are labeled.
+- Profile chip shows age group and leaderboard preference.
+- Download-data and leaderboard links; empty state links back to onboarding.
+- Export includes the profile's opt-in leaderboard rows, attempts, results, responses, and
+  latencies; answer keys and analysis are excluded.
+- Changing the leaderboard preference on onboarding calls `PATCH /api/profiles/me`, which removes
+  entries on opt-out and backfills the best attempt on opt-in.
+
 ## Visual system
 
 - Existing paper/surface/ink tokens with violet, cyan, coral, lime, and amber accents.
@@ -94,11 +118,19 @@ stay in one place.
 - Full 12-item quick flow completed; result persisted and rendered.
 - Replayed and stale-item behavior exercised through the API and route tests.
 - Profile delete cleared the cookie and removed access to the attempt.
+- Leaderboard and history verified at 390 and 1440 px with a real opt-in attempt; no horizontal
+  overflow.
+- Leaderboard and history also checked at 320 px with no horizontal overflow.
+- Opt-out removed all six real leaderboard rows; opt-in backfilled the best completed attempt;
+  profile deletion cascaded attempts, items, and leaderboard rows.
+- The public leaderboard displayed the real entry alongside marked synthetic entries.
 
 ## Known gaps
 
 - No Playwright/axe suite yet; responsive verification is manual and class-level.
 - No sound toggle or synthesized audio yet.
-- No leaderboard, attempt history, AI report/hint, or PWA install flow yet.
+- No AI report/hint or PWA install flow yet.
+- No bell-curve, domain-radar, adaptive-trajectory, or speed/accuracy charts yet; history and the
+  leaderboard are the first analytics surfaces.
 - High-contrast mode is not a separate toggle; kids and OS-dark palettes are implemented.
 - Calm-mode speed items need a product decision: exclude them or label the domain as untimed.

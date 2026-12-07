@@ -8,7 +8,13 @@ import { useEffect, useState } from 'react';
 
 import { AGE_GROUPS, AVATARS, TEST_MODES, type AgeGroup, type TestModeId } from '@/lib/constants';
 import type { ProfileDto } from '@/lib/assessment/dto';
-import { ApiClientError, createAttempt, createProfile, getProfile } from '@/lib/client/api';
+import {
+  ApiClientError,
+  createAttempt,
+  createProfile,
+  getProfile,
+  updateProfilePreferences,
+} from '@/lib/client/api';
 import { AGE_GROUP_STORAGE_KEY } from '@/lib/client/use-kids-theme';
 import { cn } from '@/lib/utils';
 
@@ -108,6 +114,7 @@ export function OnboardingWizard() {
   const [calmMode, setCalmMode] = useState(false);
   const [leaderboardOptIn, setLeaderboardOptIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [savingPreference, setSavingPreference] = useState(false);
   const [starting, setStarting] = useState(false);
 
   useEffect(() => {
@@ -143,10 +150,9 @@ export function OnboardingWizard() {
   }, []);
 
   const begin = async () => {
-    if (starting) {
+    if (starting || savingPreference) {
       return;
     }
-
     setStarting(true);
     setError(null);
 
@@ -168,6 +174,31 @@ export function OnboardingWizard() {
     } catch (caught) {
       setError(errorMessage(caught));
       setStarting(false);
+    }
+  };
+
+  const changeLeaderboard = async (next: boolean) => {
+    if (next === leaderboardOptIn) {
+      return;
+    }
+
+    setLeaderboardOptIn(next);
+
+    if (!profile) {
+      return;
+    }
+
+    setSavingPreference(true);
+    setError(null);
+
+    try {
+      const updated = await updateProfilePreferences({ leaderboardOptIn: next });
+      setProfile(updated);
+    } catch (caught) {
+      setError(errorMessage(caught));
+      setLeaderboardOptIn(profile.leaderboardOptIn);
+    } finally {
+      setSavingPreference(false);
     }
   };
 
@@ -387,18 +418,20 @@ export function OnboardingWizard() {
                     : 'Removes hard time limits. Speed items become untimed.'
                 }
               />
-              {!profile && ageGroup !== 'kids' && (
+              {ageGroup !== 'kids' && (
                 <Toggle
                   checked={leaderboardOptIn}
-                  onChange={setLeaderboardOptIn}
+                  onChange={(next) => void changeLeaderboard(next)}
                   label="Demo leaderboard"
-                  detail="Optional. Synthetic entries are marked. You can turn this off anytime."
+                  detail={
+                    savingPreference
+                      ? 'Saving preference…'
+                      : profile
+                        ? 'Changes save immediately. You can turn this off anytime.'
+                        : 'Optional. Synthetic entries are marked. You can turn this off anytime.'
+                  }
+                  disabled={savingPreference}
                 />
-              )}
-              {profile && ageGroup !== 'kids' && (
-                <p className="text-muted text-xs">
-                  Leaderboard: {profile.leaderboardOptIn ? 'On' : 'Off'} — saved with this profile.
-                </p>
               )}
             </div>
 
@@ -415,14 +448,18 @@ export function OnboardingWizard() {
               size="xl"
               className="mt-6 w-full"
               onClick={() => void begin()}
-              disabled={starting}
+              disabled={starting || savingPreference}
             >
-              {starting ? (
+              {starting || savingPreference ? (
                 <Loader2 className="size-5 animate-spin" aria-hidden="true" />
               ) : (
                 <Sparkles className="size-5" aria-hidden="true" />
               )}
-              {starting ? 'Starting…' : 'Start assessment'}
+              {savingPreference
+                ? 'Saving preference…'
+                : starting
+                  ? 'Starting…'
+                  : 'Start assessment'}
             </Button>
 
             {ageGroup === 'kids' && (

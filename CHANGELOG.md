@@ -56,6 +56,9 @@ All notable changes to this project are documented here. The format follows
   OS-dark and kids palettes, and profile download/delete actions.
 - Client copy/format tests for percentile labels, durations, instruction coverage, validity copy,
   and product metadata.
+- Demo leaderboard and attempt history: public mode/age/domain rankings, opt-in best-score sync,
+  preference switching with backfill/removal, and a server-rendered attempt ledger.
+- 13 leaderboard/history service and route tests; client timestamp/age-label coverage.
 
 ### Planned
 

@@ -12,7 +12,8 @@ import {
   migrateDatabase,
   type DatabaseHandle,
 } from '@/lib/db/factory';
-import { attemptItems, profiles } from '@/lib/db/schema';
+import { attemptItems, leaderboardEntries, profiles } from '@/lib/db/schema';
+import { createSyntheticLeaderboardEntries } from '@/lib/db/seed-data';
 import { resetServerEnvForTests } from '@/lib/env';
 import { AnswerKeySchema } from '@/lib/puzzles/core/contracts';
 
@@ -100,6 +101,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  await handle.db.delete(leaderboardEntries);
   await handle.db.delete(profiles);
   resetRateLimitsForTests();
 });
@@ -188,6 +190,34 @@ describe('assessment API routes', () => {
     expect(detailResponse.status).toBe(200);
     expect(JSON.stringify(await detailResponse.json())).not.toContain('answerKey');
 
+    const historyResponse = await attempts.GET(
+      new NextRequest('http://localhost:3000/api/attempts', {
+        headers: { cookie },
+      }),
+    );
+    const history = (await historyResponse.json()) as {
+      attempts: Array<{ id: string; status: string }>;
+    };
+
+    expect(historyResponse.status).toBe(200);
+    expect(history.attempts).toHaveLength(1);
+    expect(history.attempts[0]?.id).toBe(state.attempt.id);
+    expect(JSON.stringify(history)).not.toContain('answerKey');
+
+    const patchResponse = await (
+      await import('@/app/api/profiles/me/route')
+    ).PATCH(
+      new NextRequest('http://localhost:3000/api/profiles/me', {
+        method: 'PATCH',
+        headers: { origin: ORIGIN, 'content-type': 'application/json', cookie },
+        body: JSON.stringify({ leaderboardOptIn: true }),
+      }),
+    );
+    const patched = (await patchResponse.json()) as { profile: { leaderboardOptIn: boolean } };
+
+    expect(patchResponse.status).toBe(200);
+    expect(patched.profile.leaderboardOptIn).toBe(true);
+
     const meRoute = await import('@/app/api/profiles/me/route');
     const deleteResponse = await meRoute.DELETE(
       new NextRequest('http://localhost:3000/api/profiles/me', {
@@ -229,5 +259,29 @@ describe('assessment API routes', () => {
 
     expect(crossOrigin.status).toBe(403);
     expect(await handle.db.select().from(profiles)).toHaveLength(0);
+  });
+
+  it('serves a filtered public leaderboard', async () => {
+    await handle.db
+      .insert(leaderboardEntries)
+      .values(createSyntheticLeaderboardEntries({ perStratum: 2 }));
+    const leaderboard = await import('@/app/api/leaderboard/route');
+    const response = await leaderboard.GET(
+      new NextRequest(
+        'http://localhost:3000/api/leaderboard?mode=quick&ageGroup=all&domain=overall&limit=5',
+      ),
+    );
+    const body = (await response.json()) as {
+      isDemo: boolean;
+      total: number;
+      entries: Array<{ rank: number; isSynthetic: boolean }>;
+    };
+
+    expect(response.status).toBe(200);
+    expect(body.isDemo).toBe(true);
+    expect(body.total).toBe(8);
+    expect(body.entries).toHaveLength(5);
+    expect(body.entries.every((entry) => entry.isSynthetic)).toBe(true);
+    expect(body.entries.map((entry) => entry.rank)).toEqual([1, 2, 3, 4, 5]);
   });
 });

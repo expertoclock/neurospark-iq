@@ -1,4 +1,4 @@
-import { DOMAINS, TEST_MODES, TIERS, type TestModeId } from '@/lib/constants';
+import { DOMAINS, TEST_MODES, TIERS, type AgeGroup, type TestModeId } from '@/lib/constants';
 import type { DomainCode, InstructionKey } from '@/lib/puzzles/core/contracts';
 import type { ValidityFlag, ValidityLevel } from '@/lib/psychometrics/validity';
 
@@ -67,6 +67,31 @@ export function formatDuration(ms: number): string {
   const seconds = totalSeconds % 60;
 
   return minutes > 0 ? `${minutes}m ${String(seconds).padStart(2, '0')}s` : `${seconds}s`;
+}
+
+const TIMESTAMP_FORMATTER = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'UTC',
+});
+
+export function formatTimestamp(ms: number): string {
+  return TIMESTAMP_FORMATTER.format(new Date(ms));
+}
+
+export function ageGroupLabel(ageGroup: AgeGroup | 'all'): string {
+  switch (ageGroup) {
+    case 'all':
+      return 'All ages';
+    case 'kids':
+      return 'Kids';
+    case 'teens':
+      return 'Teens';
+    case 'adults':
+      return 'Adults';
+    case 'seniors':
+      return 'Seniors';
+  }
 }
 
 export function formatPercentileLabel(percentile: number): string {

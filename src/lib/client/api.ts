@@ -1,8 +1,13 @@
 import type {
   AssessmentResultDto,
+  AttemptHistoryDto,
   AttemptStateDto,
+  LeaderboardAgeFilter,
+  LeaderboardDomain,
+  LeaderboardPageDto,
   ProfileDto,
   SubmitAnswerResultDto,
+  UpdateProfilePreferencesInput,
 } from '@/lib/assessment/dto';
 import type { AgeGroup, AvatarId, TestModeId } from '@/lib/constants';
 import type { AnswerKey } from '@/lib/puzzles/core/contracts';
@@ -137,6 +142,40 @@ export async function submitAnswer(input: {
 
 export async function deleteProfile(): Promise<void> {
   await request<void>('/api/profiles/me', { method: 'DELETE' });
+}
+
+export async function updateProfilePreferences(
+  input: UpdateProfilePreferencesInput,
+): Promise<ProfileDto> {
+  const body = await request<{ profile: ProfileDto }>('/api/profiles/me', {
+    method: 'PATCH',
+    body: JSON.stringify(input),
+  });
+
+  return body.profile;
+}
+
+export async function getHistory(): Promise<AttemptHistoryDto> {
+  return request<AttemptHistoryDto>('/api/attempts');
+}
+
+export async function getLeaderboard(filters: {
+  mode: TestModeId;
+  ageGroup: LeaderboardAgeFilter;
+  domain: LeaderboardDomain;
+  limit?: number;
+}): Promise<LeaderboardPageDto> {
+  const params = new URLSearchParams({
+    mode: filters.mode,
+    ageGroup: filters.ageGroup,
+    domain: filters.domain,
+  });
+
+  if (filters.limit !== undefined) {
+    params.set('limit', String(filters.limit));
+  }
+
+  return request<LeaderboardPageDto>(`/api/leaderboard?${params.toString()}`);
 }
 
 export const PROFILE_EXPORT_URL = '/api/profiles/me/export';
