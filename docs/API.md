@@ -17,6 +17,7 @@ server during an attempt.
 | `GET`    | `/api/attempts`             | no           | 60 / min per profile   |
 | `GET`    | `/api/attempts/:id`         | no           | 240 / min per profile  |
 | `POST`   | `/api/attempts/:id/answers` | yes          | 120 / min per profile  |
+| `POST`   | `/api/attempts/:id/report`  | yes          | 10 / hour per profile  |
 | `GET`    | `/api/leaderboard`          | no           | 120 / min per client   |
 
 Profile creation also has a global ceiling of 300 requests per 10 minutes. Rate limits are
@@ -229,6 +230,36 @@ The response also includes `total` (all matching rows, not just the returned pag
 `isDemo: true`. Leaderboard data is clearly demo data; do not present it as a representative norm
 sample.
 
+## AI coach report
+
+`POST /api/attempts/:id/report` returns a short structured coach note for a completed, owned
+attempt.
+
+```http
+POST /api/attempts/<attemptId>/report
+Content-Type: application/json
+Origin: http://localhost:3000
+Cookie: nsiq_profile=...
+
+{"fallback": false}
+```
+
+- The request body is required JSON (`Content-Type: application/json`); send `{}` for the normal
+  path, or `{"fallback": true}` to force the deterministic template.
+- The response is a text stream containing one JSON object matching the strict report schema
+  (headline, summary, 1–3 strengths, focus, practice, tone, source, disclaimer).
+- The server adds `source` (`llm` or `template`) and the exact demo disclaimer.
+- The route uses `streamText + Output.object` with the local Ollama provider. The stream is
+  emitted after the model completes; the UI shows a loading state.
+- The queue is FIFO/single-concurrency with a 40-second budget and a 45-second route allowance.
+- **Expected failures never return a 429 or an empty body.** LLM disabled, soft rate limit, queue
+  full, timeout, schema failure, unsafe language, and provider errors all return the template
+  with `source: "template"`.
+- The AI event log stores status, source, model, latency, queue wait, and token counts; it stores
+  no prompts or generated text.
+- Model settings, prompt data, the language guard, and measured latency are documented in
+  [`LLM.md`](LLM.md).
+
 ## Errors
 
 ```json
@@ -244,7 +275,7 @@ sample.
 | 401    | `unauthorized`                                              |
 | 403    | `origin_rejected`                                           |
 | 404    | `not_found`                                                 |
-| 409    | `out_of_order`, `attempt_closed`                            |
+| 409    | `out_of_order`, `attempt_closed`, `attempt_incomplete`      |
 | 413    | `payload_too_large`                                         |
 | 415    | `unsupported_media_type`                                    |
 | 429    | `rate_limited` (includes `Retry-After`)                     |

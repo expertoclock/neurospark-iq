@@ -36,6 +36,8 @@ import { cn } from '@/lib/utils';
 import { Logo } from '@/components/brand/logo';
 import { buttonVariants } from '@/components/ui/button';
 
+import { ReportCard } from './report-card';
+
 const ACCENT_BAR = {
   violet: 'bg-violet',
   cyan: 'bg-cyan',
@@ -359,6 +361,8 @@ export function ResultView({
             </div>
           </div>
         </section>
+
+        <ReportCard attemptId={attemptId} />
 
         <DomainBreakdown result={result} />
 

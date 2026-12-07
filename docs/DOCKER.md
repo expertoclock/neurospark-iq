@@ -68,8 +68,9 @@ at the cost of slower inference and tighter UI headroom.
 
 **`web` deliberately does not wait for the model pull.** It starts immediately, serves gameplay
 and results with deterministic report templates, and upgrades to the local AI coach when Ollama
-is ready. `/api/health` reports the database state and, after the AI slice lands, the LLM state
-(`ready` / `loading` / `model-missing` / `degraded-fallback`).
+is ready. `/api/health` reports the database state and the LLM state (`ready` /
+`model-missing` / `degraded-fallback` / `not-configured`). The probe is capped at one second; a
+model outage never turns the web health check into a 503.
 
 ## Persistence and permissions
 
@@ -136,9 +137,9 @@ make bench-llm   # TTFT, total time, eval count, and tokens/sec
 
 `backup-db` uses SQLite’s `VACUUM INTO` so the WAL is included in a consistent snapshot. The
 `./backups` directory is ignored by git. `bench-llm` requires the full stack and a pulled model;
-it uses `think:false`, `num_ctx=4096`, and `num_thread=2`, matching the app’s planned inference
-options. See [`BENCHMARKS.md`](BENCHMARKS.md) for the measured CPU result and its implications
-for the 25-second report timeout.
+it uses `think:false`, `num_ctx=4096`, and `num_thread=2` for a conservative benchmark; the report
+route itself uses a 2048 context. See [`BENCHMARKS.md`](BENCHMARKS.md) for the measured CPU result
+and its implications for the 40-second report timeout.
 
 ## Health checks
 
@@ -193,7 +194,7 @@ Reduce context or keep-alive in `compose.llm.yaml`:
 OLLAMA_KEEP_ALIVE: 2m
 ```
 
-The app requests `num_ctx: 4096`; do not raise it on a 2 vCPU / 4 GB host without measuring.
+The app requests `num_ctx: 2048`; do not raise it on a 2 vCPU / 4 GB host without measuring.
 
 ### Port already in use
 

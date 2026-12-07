@@ -12,7 +12,14 @@ import {
   migrateDatabase,
   type DatabaseHandle,
 } from '@/lib/db/factory';
-import { attemptItems, leaderboardEntries, profiles } from '@/lib/db/schema';
+import {
+  aiEvents,
+  attemptItems,
+  attempts,
+  leaderboardEntries,
+  profiles,
+  type DomainScoreMap,
+} from '@/lib/db/schema';
 import { createSyntheticLeaderboardEntries } from '@/lib/db/seed-data';
 import { resetServerEnvForTests } from '@/lib/env';
 import { AnswerKeySchema } from '@/lib/puzzles/core/contracts';
@@ -65,6 +72,10 @@ async function answersRoute() {
   return import('@/app/api/attempts/[id]/answers/route');
 }
 
+async function reportRoute() {
+  return import('@/app/api/attempts/[id]/report/route');
+}
+
 function post(url: string, body: unknown, cookie?: string, origin = ORIGIN): NextRequest {
   const headers = new Headers({
     origin,
@@ -89,6 +100,47 @@ function cookieFrom(response: Response): string {
   return cookie;
 }
 
+const DOMAINS: DomainScoreMap = {
+  Gf: { index: 120, ciLow: 95, ciHigh: 146, percentile: 91, items: 3, correct: 3 },
+  Gv: { index: 117, ciLow: 90, ciHigh: 144, percentile: 87, items: 3, correct: 3 },
+  Gq: { index: 111, ciLow: 81, ciHigh: 140, percentile: 76, items: 2, correct: 2 },
+  Gwm: { index: 119, ciLow: 92, ciHigh: 146, percentile: 90, items: 2, correct: 2 },
+  Gs: { index: 114, ciLow: 85, ciHigh: 142, percentile: 82, items: 2, correct: 2 },
+};
+
+async function createCompletedAttempt(profileId: string): Promise<string> {
+  const attemptId = `attempt-${profileId}`;
+
+  await handle.db.insert(attempts).values({
+    id: attemptId,
+    profileId,
+    mode: 'quick',
+    status: 'completed',
+    calmMode: false,
+    startedAt: 10_000,
+    completedAt: 70_000,
+    durationMs: 60_000,
+    theta: 1.2,
+    se: 0.31,
+    iq: 118,
+    ciLow: 105,
+    ciHigh: 130,
+    percentile: 88,
+    agePercentile: 88,
+    tier: 'gold',
+    validity: 'valid',
+    validityFlags: [],
+    domainScores: DOMAINS,
+    normVersion: 'demo-2026-12',
+    engineVersion: '2pl-eap-v1',
+    itemParamsVersion: 'synthetic-bank-v1',
+    createdAt: 10_000,
+    updatedAt: 70_000,
+  });
+
+  return attemptId;
+}
+
 beforeAll(async () => {
   directory = mkdtempSync(join(tmpdir(), 'neurospark-routes-'));
   handle = createDatabaseHandle({ url: `file:${join(directory, 'test.db')}` });
@@ -101,6 +153,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  await handle.db.delete(aiEvents);
   await handle.db.delete(leaderboardEntries);
   await handle.db.delete(profiles);
   resetRateLimitsForTests();
@@ -283,5 +336,109 @@ describe('assessment API routes', () => {
     expect(body.entries).toHaveLength(5);
     expect(body.entries.every((entry) => entry.isSynthetic)).toBe(true);
     expect(body.entries.map((entry) => entry.rank)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('serves a template coach report only to the owning profile', async () => {
+    const profilesRoute = await profileRoute();
+    const create = await profilesRoute.POST(
+      post('http://localhost:3000/api/profiles', {
+        avatar: 'nova',
+        ageGroup: 'adults',
+        leaderboardOptIn: false,
+      }),
+    );
+    const { profile } = (await create.json()) as { profile: { id: string } };
+    const cookie = cookieFrom(create);
+    const attemptId = await createCompletedAttempt(profile.id);
+    const report = await reportRoute();
+    const context = { params: Promise.resolve({ id: attemptId }) };
+
+    const crossOrigin = await report.POST(
+      post(
+        `http://localhost:3000/api/attempts/${attemptId}/report`,
+        { fallback: true },
+        cookie,
+        'https://evil.example',
+      ),
+      context,
+    );
+    expect(crossOrigin.status).toBe(403);
+
+    const missingSession = await report.POST(
+      post(`http://localhost:3000/api/attempts/${attemptId}/report`, { fallback: true }),
+      context,
+    );
+    expect(missingSession.status).toBe(401);
+
+    const otherCreate = await profilesRoute.POST(
+      post('http://localhost:3000/api/profiles', {
+        avatar: 'orbit',
+        ageGroup: 'adults',
+        leaderboardOptIn: false,
+      }),
+    );
+    const otherCookie = cookieFrom(otherCreate);
+    const foreign = await report.POST(
+      post(
+        `http://localhost:3000/api/attempts/${attemptId}/report`,
+        { fallback: true },
+        otherCookie,
+      ),
+      context,
+    );
+    expect(foreign.status).toBe(404);
+
+    const response = await report.POST(
+      post(`http://localhost:3000/api/attempts/${attemptId}/report`, { fallback: true }, cookie),
+      context,
+    );
+    const body = JSON.parse(await response.text()) as {
+      source: string;
+      disclaimer: string;
+      summary: string;
+    };
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('x-report-source')).toBe('template');
+    expect(body.source).toBe('template');
+    expect(body.disclaimer).toBe('Demo norms; not a clinical assessment.');
+    expect(body.summary).toContain('IQ 118');
+
+    const events = await handle.db.select().from(aiEvents);
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ source: 'template', status: 'disabled' });
+  });
+
+  it('returns the template after the report rate limit is exhausted', async () => {
+    const profilesRoute = await profileRoute();
+    const create = await profilesRoute.POST(
+      post('http://localhost:3000/api/profiles', {
+        avatar: 'ripple',
+        ageGroup: 'adults',
+        leaderboardOptIn: false,
+      }),
+    );
+    const { profile } = (await create.json()) as { profile: { id: string } };
+    const cookie = cookieFrom(create);
+    const attemptId = await createCompletedAttempt(profile.id);
+    const report = await reportRoute();
+    const context = { params: Promise.resolve({ id: attemptId }) };
+
+    for (let request = 0; request < 11; request += 1) {
+      const response = await report.POST(
+        post(`http://localhost:3000/api/attempts/${attemptId}/report`, { fallback: true }, cookie),
+        context,
+      );
+      const body = JSON.parse(await response.text()) as { source: string };
+
+      expect(response.status).toBe(200);
+      expect(body.source).toBe('template');
+    }
+
+    const events = await handle.db.select().from(aiEvents);
+    const statuses = events.map((event) => event.status).sort();
+
+    expect(statuses.filter((status) => status === 'disabled')).toHaveLength(10);
+    expect(statuses.filter((status) => status === 'rate_limited')).toHaveLength(1);
   });
 });

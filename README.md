@@ -17,9 +17,9 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 5 leaderboard and history. The five visual domains, IRT scoring, assessment API,
-> playable flow, demo leaderboard, and attempt ledger are implemented with 149 tests; deeper
-> analytics, reports, E2E coverage, and the local AI coach remain.
+> **Status:** Phase 6 AI coach. The five visual domains, IRT scoring, assessment API, playable flow,
+> demo leaderboard, attempt ledger, and optional local coach report are implemented with 175 tests;
+> deeper analytics, hints, the AI bonus round, and E2E coverage remain.
 
 ---
 
@@ -44,8 +44,9 @@ huge visual puzzles, honest confidence intervals, and no clinical theater.
   entries are visibly marked.
 - **Attempt history:** a stored ledger of completed, in-progress, and abandoned runs with
   estimates, intervals, validity, and resume/result links.
-- **Local AI coach (next):** `lfm3:1.7b` via Ollama for age-adapted reports, hints, and an optional
-  bonus round — with a deterministic template fallback that always works.
+- **Local AI coach:** `lfm3:1.7b` via Ollama writes a short structured note from the stored scores.
+  It is opt-in, non-clinical, guarded against unsafe phrasing, and always falls back to a
+  deterministic template. Hints and the bonus round are still planned.
 - **Visual-first UI:** giant answer tiles, keyboard shortcuts, calm mode, colorblind-safe shape and
   pattern differences, kids theme, system dark theme, and an installable PWA (next).
 - **Deeper analytics (next):** gauge, bell curve, domain radar, adaptive trajectory, and
@@ -67,13 +68,15 @@ The playable flow is:
 
 1. `/onboarding` — pick an avatar and age group, then a mode and calm-mode preference.
 2. `/play/[id]` — the server loads the owned attempt; the client runs the puzzle interaction.
-3. `/results/[id]` — the server loads the stored score and the client renders the result ledger.
+3. `/results/[id]` — the server loads the stored score; the client renders the result ledger and
+   offers an optional coach note.
 4. `/leaderboard` — demo-cohort rankings with mode, age, and per-domain filters.
 5. `/history` — the signed profile's attempt ledger with resume/result links.
 
 `pnpm db:migrate` applies the attempt-snapshot migrations. `pnpm db:seed` creates the marked
 synthetic leaderboard cohort. The API contract is documented in [`docs/API.md`](docs/API.md); UI
-behavior and known gaps are in [`docs/UI.md`](docs/UI.md).
+behavior and known gaps are in [`docs/UI.md`](docs/UI.md); the model, prompt, queue, fallback, and
+measured latency are in [`docs/LLM.md`](docs/LLM.md).
 
 ### Docker
 
