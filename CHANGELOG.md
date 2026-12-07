@@ -65,6 +65,9 @@ All notable changes to this project are documented here. The format follows
   guards, `ai_events` telemetry, and a `useObject` result card.
 - 26 AI contract, queue, health, numeric-guard, report-service, and report-route tests; live
   `lfm3:1.7b` verification at ~18–21 seconds.
+- Launch pack with real Docker screenshots at mobile and desktop widths, a 60-second demo script,
+  honest Show HN/Reddit/X drafts, a Discussions welcome post, a sponsor shortlist, and scoped
+  good-first-issue definitions.
 
 ### Planned
 
