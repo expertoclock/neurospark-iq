@@ -63,7 +63,8 @@ Suggested caption:
 ## Before launch
 
 - [ ] Deploy a public demo (see below).
-- [ ] Tag `v0.1.0` with release notes that match `CHANGELOG.md`.
+- [x] Tag `v0.1.0` with release notes that match `CHANGELOG.md` —
+      [release](https://github.com/expertoclock/neurospark-iq/releases/tag/v0.1.0).
 - [ ] Confirm the demo is reachable at 320, 390, 768, 1024, and 1440 px.
 - [ ] Verify profile export and delete on the public demo.
 - [ ] Confirm `LLM_ENABLED=false` works on the demo, or the full stack is healthy.
