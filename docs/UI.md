@@ -1,0 +1,104 @@
+# Playable UI
+
+The v1 client is a mobile-first visual assessment flow. It never receives answer keys, item
+parameters, θ, or the solution trace during a test. Scenes are rendered from the semantic scene
+graph; the API owns selection, timing, and grading.
+
+## Routes
+
+| Route           | Load                                                                 |
+| --------------- | -------------------------------------------------------------------- |
+| `/`             | Static product landing page                                          |
+| `/onboarding`   | Client wizard; reuses an existing profile or creates one             |
+| `/play/[id]`    | Server-loads the owned attempt, then hydrates the interaction client |
+| `/results/[id]` | Server-loads the stored result, then renders the result ledger       |
+
+Server pages read the signed profile cookie and load the attempt directly from SQLite for first
+paint. Mutations still go through the API, so origin checks, rate limits, grading, and idempotency
+stay in one place.
+
+## Interaction rules
+
+### Choice (Gf, Gv, Gq)
+
+- Large answer tiles: two columns on mobile, three for six options, four for four options on
+  wider screens.
+- Each tile renders its own scene with a number badge and a semantic accessible name.
+- Number keys `1`–`6` select an option. The parent guards against double submission.
+
+### Speed (Gs)
+
+- The target scene and six exact-match options render together.
+- The countdown is derived from the server's `servedAt` and `timeLimitMs`.
+- The server still owns the hard timeout; a one-second transport grace applies.
+- On client expiry the UI submits a placeholder choice. The server records a late answer as a
+  timeout and advances, so the attempt cannot deadlock.
+- Calm mode disables hard timeouts. Speed items in a calm attempt are not a timed processing-speed
+  score; the result screen says so.
+
+### Span (Gwm)
+
+- Three phases: ready → watch → recall.
+- The watch phase uses the server-provided `presentationMs` and `gapMs`; reduced-motion CSS does
+  not shorten those timers.
+- Tiles are disabled while the path glows. During recall the user taps tiles in order and can
+  clear the sequence before submitting.
+- The stimulus is necessarily visible to the client for the memory animation. This is a
+  self-administered memory task; the API still grades the recall server-side.
+
+### N-back (Gwm)
+
+- A short intro explains `N` and the trial count.
+- Each symbol is shown for 2.3 s. A tap on Match or No match advances immediately; no tap counts as
+  no match.
+- Keys `M` and `N` mirror the two buttons.
+- The response array is submitted once all trials are complete. A failed save offers a retry.
+
+## Result ledger
+
+- Full-scale IQ, 95% interval, percentile, tier, and the raw θ/SE.
+- Demo-norm label and a non-clinical disclaimer.
+- Validity banner; flags widen the interval and never change θ.
+- Domain bars with intervals, marked experimental.
+- Download and delete actions for the anonymous profile.
+- Explicit note when calm mode was used, because speed items were untimed.
+
+## Visual system
+
+- Existing paper/surface/ink tokens with violet, cyan, coral, lime, and amber accents.
+- Semantic scene fills use `solid`, `outline`, `hatch`, `dots`, or `cross`; color is never the only
+  cue.
+- The same scene graph renders in light, OS dark, and kids palettes. Kids mode is stored in
+  `localStorage` after onboarding; the OS colour scheme drives dark mode.
+- Option scenes use a UI-only zoom so small generated glyphs stay readable without changing
+  generator versions or scoring.
+- The Gq sequence strip uses a wider crop; the Gf matrix stays square.
+
+## Accessibility
+
+- Every scene SVG has `<title>` and `<desc>` and `role="img"`.
+- Answer buttons have semantic labels; span tiles announce row/column and selection order.
+- Keyboard shortcuts exist for choice and N-back. Focus moves to the item heading after each new
+  puzzle.
+- Live regions announce phase changes, timer expiry, progress notices, and save failures.
+- `prefers-reduced-motion` removes transitions but keeps the working-memory presentation timing.
+- Pinch zoom is not disabled; primary CTAs are at least 56 px tall; answer tiles are at least
+  96 px on mobile where the interaction allows.
+- No flashing above 3 Hz.
+
+## Verified manually
+
+- Desktop onboarding, Gs speed, Gf matrix, Gv silhouette, Gq sequence, span, N-back, and result
+  screens in Chromium.
+- 320 px onboarding screenshot with no horizontal overflow.
+- Full 12-item quick flow completed; result persisted and rendered.
+- Replayed and stale-item behavior exercised through the API and route tests.
+- Profile delete cleared the cookie and removed access to the attempt.
+
+## Known gaps
+
+- No Playwright/axe suite yet; responsive verification is manual and class-level.
+- No sound toggle or synthesized audio yet.
+- No leaderboard, attempt history, AI report/hint, or PWA install flow yet.
+- High-contrast mode is not a separate toggle; kids and OS-dark palettes are implemented.
+- Calm-mode speed items need a product decision: exclude them or label the domain as untimed.

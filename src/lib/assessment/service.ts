@@ -37,7 +37,6 @@ import {
   selectNextItem,
   type DomainQuotas,
   type ScoredResponse,
-  type ValidityFlag,
 } from '@/lib/psychometrics';
 import {
   AnswerKeySchema,
@@ -46,7 +45,6 @@ import {
   ItemSpecSchema,
   answerKeyEquals,
   type AnswerKey,
-  type ClientPuzzleItem,
 } from '@/lib/puzzles/core/contracts';
 import { createRng } from '@/lib/puzzles/core/rng';
 import { answerInteractionErrors, assertValidGeneratedItem } from '@/lib/puzzles/core/validate';
@@ -54,7 +52,27 @@ import { getPuzzleBank, puzzleGenerator, puzzleSolver } from '@/lib/puzzles/regi
 
 import { ApiError } from '@/lib/api/errors';
 
+import type {
+  AssessmentResultDto,
+  AttemptStateDto,
+  AttemptSummaryDto,
+  ProfileDto,
+  ServedItemDto,
+  SubmitAnswerResultDto,
+  SubmitFeedback,
+} from './dto';
 import { withKeyLock } from './lock';
+
+export type {
+  AssessmentResultDto,
+  AttemptStateDto,
+  AttemptSummaryDto,
+  DomainScoreDto,
+  ProfileDto,
+  ServedItemDto,
+  SubmitAnswerResultDto,
+  SubmitFeedback,
+} from './dto';
 
 export const TIMEOUT_GRACE_MS = 1_000;
 export const DEMO_DISCLAIMER = 'Demo norms only. This is not a clinical assessment or diagnosis.';
@@ -109,75 +127,6 @@ const DomainScoreMapSchema = z.object({
 });
 
 const ValidityFlagsSchema = z.array(z.enum(VALIDITY_FLAGS)).max(10);
-
-export type ProfileDto = {
-  readonly id: string;
-  readonly nickname: string;
-  readonly avatar: AvatarId;
-  readonly ageGroup: AgeGroup;
-  readonly leaderboardOptIn: boolean;
-  readonly createdAt: number;
-};
-
-export type AttemptSummaryDto = {
-  readonly id: string;
-  readonly mode: TestModeId;
-  readonly status: Attempt['status'];
-  readonly calmMode: boolean;
-  readonly startedAt: number;
-  readonly completedAt: number | null;
-  readonly totalItems: number;
-  readonly answeredItems: number;
-};
-
-export type ServedItemDto = {
-  readonly id: string;
-  readonly ordinal: number;
-  readonly servedAt: number;
-  readonly payload: ClientPuzzleItem;
-};
-
-export type AssessmentResultDto = {
-  readonly theta: number;
-  readonly se: number;
-  readonly iq: number;
-  readonly ciLow: number;
-  readonly ciHigh: number;
-  readonly percentile: number;
-  readonly agePercentile: number | null;
-  readonly tier: NonNullable<Attempt['tier']>;
-  readonly validity: NonNullable<Attempt['validity']>;
-  readonly validityFlags: readonly ValidityFlag[];
-  readonly domains: DomainScoreMap;
-  readonly domainsExperimental: true;
-  readonly norms: {
-    readonly version: string;
-    readonly isDemo: boolean;
-    readonly source: string;
-  };
-  readonly engineVersion: string;
-  readonly itemParameterVersion: string;
-  readonly durationMs: number;
-  readonly answered: number;
-  readonly correct: number;
-  readonly disclaimer: string;
-};
-
-export type AttemptStateDto = {
-  readonly attempt: AttemptSummaryDto;
-  readonly item: ServedItemDto | null;
-  readonly result: AssessmentResultDto | null;
-};
-
-export type SubmitFeedback = {
-  readonly accepted: true;
-  readonly timedOut: boolean;
-  readonly idempotent: boolean;
-};
-
-export type SubmitAnswerResultDto = AttemptStateDto & {
-  readonly feedback: SubmitFeedback;
-};
 
 function defaultNickname(profileId: string, avatar: AvatarId): string {
   const label = AVATARS.find((candidate) => candidate.id === avatar)?.label ?? 'Nova';
