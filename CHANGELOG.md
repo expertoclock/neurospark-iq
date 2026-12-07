@@ -70,6 +70,8 @@ All notable changes to this project are documented here. The format follows
   good-first-issue definitions.
 - Generator property tests now assert correctness only; wall-clock budgets moved to
   `pnpm bench:puzzles` so coverage runs cannot fail on a slow CI runner.
+- `v0.1.0` container image published to public GHCR for `linux/amd64` and `linux/arm64`, with a
+  README badge and pull instructions.
 
 ### Planned
 

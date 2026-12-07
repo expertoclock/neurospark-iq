@@ -109,8 +109,9 @@ Coverage: add a Codecov badge only after the repository is connected and the upl
 Lighthouse: the workflow uploads real LHCI artifacts; a public dashboard badge needs an LHCI
 server or a stable external URL. Until then, link the Actions run rather than inventing a badge.
 
-GHCR: after the first `v*.*.*` tag, make the package public and add the GHCR pulls badge if it
-resolves. Never publish an image before the license and security checks are in place.
+GHCR: the first `v*.*.*` tag published `ghcr.io/expertoclock/neurospark-iq` for
+`linux/amd64` and `linux/arm64`. The package is public and anonymous pulls work; the README badge
+links to the package. Never publish an image before the license and security checks are in place.
 
 ## Achievements: real thresholds
 

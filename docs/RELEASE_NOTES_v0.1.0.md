@@ -26,6 +26,17 @@ optional local coach.
 - Live Docker report with `lfm3:1.7b`: 20.2 s, 411 prompt tokens, 169 output tokens.
 - Screenshots captured from the Docker build at mobile and desktop widths.
 
+## Container image
+
+`v0.1.0` is published for `linux/amd64` and `linux/arm64`:
+
+```bash
+docker pull ghcr.io/expertoclock/neurospark-iq:0.1.0
+```
+
+The package is public. For a complete stack, use `make up-lite` or `make up` instead of running
+the standalone image by itself.
+
 ## Honest limits
 
 - Norms are **demo norms**, not a representative sample.
