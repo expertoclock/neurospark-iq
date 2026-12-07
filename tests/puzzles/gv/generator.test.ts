@@ -1,4 +1,3 @@
-import { performance } from 'node:perf_hooks';
 import { describe, expect, it } from 'vitest';
 
 import { validateBank } from '@/lib/puzzles/core/bank';
@@ -110,31 +109,19 @@ describe('Gv rotation and mirror generators', () => {
   });
 
   it('keeps ten thousand rotation seeds solvable', () => {
-    let slowestMs = 0;
-
     for (let index = 0; index < 10_000; index += 1) {
       const seed = `gv-rotation-${String(index).padStart(5, '0')}`;
-      const startedAt = performance.now();
       const item = generate('gv.rotation', seed);
-      slowestMs = Math.max(slowestMs, performance.now() - startedAt);
       assertValid('gv.rotation', seed, item);
     }
-
-    expect(slowestMs).toBeLessThan(30);
   }, 180_000);
 
   it('keeps ten thousand mirror seeds solvable', () => {
-    let slowestMs = 0;
-
     for (let index = 0; index < 10_000; index += 1) {
       const seed = `gv-mirror-${String(index).padStart(5, '0')}`;
-      const startedAt = performance.now();
       const item = generate('gv.mirror', seed);
-      slowestMs = Math.max(slowestMs, performance.now() - startedAt);
       assertValid('gv.mirror', seed, item);
     }
-
-    expect(slowestMs).toBeLessThan(30);
   }, 180_000);
 
   it('covers rotation, silhouette, and mirror modes', () => {

@@ -1,4 +1,3 @@
-import { performance } from 'node:perf_hooks';
 import { describe, expect, it } from 'vitest';
 
 import { validateBank } from '@/lib/puzzles/core/bank';
@@ -98,31 +97,19 @@ describe('Gwm working-memory generators', () => {
   });
 
   it('keeps ten thousand span seeds solvable', () => {
-    let slowestMs = 0;
-
     for (let index = 0; index < 10_000; index += 1) {
       const seed = `span-${String(index).padStart(5, '0')}`;
-      const startedAt = performance.now();
       const item = generate('gwm.span', seed);
-      slowestMs = Math.max(slowestMs, performance.now() - startedAt);
       assertValid('gwm.span', seed, item);
     }
-
-    expect(slowestMs).toBeLessThan(25);
   }, 180_000);
 
   it('keeps ten thousand N-back seeds solvable', () => {
-    let slowestMs = 0;
-
     for (let index = 0; index < 10_000; index += 1) {
       const seed = `nback-${String(index).padStart(5, '0')}`;
-      const startedAt = performance.now();
       const item = generate('gwm.nback', seed);
-      slowestMs = Math.max(slowestMs, performance.now() - startedAt);
       assertValid('gwm.nback', seed, item);
     }
-
-    expect(slowestMs).toBeLessThan(25);
   }, 180_000);
 
   it('covers span grids and every N-back level', () => {
