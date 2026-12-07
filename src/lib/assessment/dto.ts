@@ -80,3 +80,60 @@ export type SubmitFeedback = {
 export type SubmitAnswerResultDto = AttemptStateDto & {
   readonly feedback: SubmitFeedback;
 };
+
+export type LeaderboardDomain = 'overall' | DomainCode;
+export type LeaderboardAgeFilter = 'all' | AgeGroup;
+
+export type LeaderboardEntryDto = {
+  readonly rank: number;
+  readonly nickname: string;
+  readonly avatar: AvatarId;
+  readonly ageGroup: AgeGroup;
+  readonly mode: TestModeId;
+  readonly domain: LeaderboardDomain;
+  readonly iq: number;
+  readonly percentile: number;
+  readonly tier: TierId;
+  readonly domainIndex: number | null;
+  readonly domainPercentile: number | null;
+  readonly isSynthetic: boolean;
+};
+
+export type LeaderboardPageDto = {
+  readonly mode: TestModeId;
+  readonly ageGroup: LeaderboardAgeFilter;
+  readonly domain: LeaderboardDomain;
+  readonly limit: number;
+  readonly total: number;
+  readonly entries: readonly LeaderboardEntryDto[];
+  readonly isDemo: true;
+};
+
+export type AttemptHistoryItemDto = {
+  readonly id: string;
+  readonly mode: TestModeId;
+  readonly status: 'in_progress' | 'completed' | 'abandoned';
+  readonly startedAt: number;
+  readonly completedAt: number | null;
+  readonly durationMs: number | null;
+  readonly iq: number | null;
+  readonly percentile: number | null;
+  readonly ciLow: number | null;
+  readonly ciHigh: number | null;
+  readonly tier: TierId | null;
+  readonly validity: ValidityLevel | null;
+  readonly validityFlags: readonly ValidityFlag[];
+  readonly theta: number | null;
+  readonly se: number | null;
+  readonly answeredItems: number;
+  readonly totalItems: number;
+};
+
+export type AttemptHistoryDto = {
+  readonly profile: ProfileDto;
+  readonly attempts: readonly AttemptHistoryItemDto[];
+};
+
+export type UpdateProfilePreferencesInput = {
+  readonly leaderboardOptIn: boolean;
+};

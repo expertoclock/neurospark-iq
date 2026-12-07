@@ -213,14 +213,13 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **136 tests** — all five domain generators, the deterministic core, the IRT 2PL
-psychometric engine, the assessment API, and client formatting/copy. Property coverage is 10,000
-Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net seeds, 10,000 Gq seeds, 10,000 span seeds,
-10,000 N-back seeds, and 10,000 Gs seeds. Each domain builds a 240-item bank (Gv has 240
-rotation/mirror plus 120 cube-net items).
+Current coverage: **149 tests** — all five domain generators, the deterministic core, the IRT 2PL
+psychometric engine, the assessment API, the playable client, and leaderboard/history services.
+Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net seeds, 10,000
+Gq seeds, 10,000 span seeds, 10,000 N-back seeds, and 10,000 Gs seeds. Each domain builds a 240-item
+bank (Gv has 240 rotation/mirror plus 120 cube-net items).
 
-The API and playable client are implemented: anonymous ownership, server-authoritative timing,
-idempotent grading, adaptive item serving, versioned scores, and the onboarding → play → result
-flow. Scoring details are in [`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md); the HTTP contract is in
-[`docs/API.md`](API.md); UI behavior is in [`docs/UI.md`](UI.md). The next gates are reports,
-leaderboard/history, AI, and Playwright/axe coverage.
+The API and playable client are implemented, including the demo leaderboard and attempt ledger.
+Scoring details are in [`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md); the HTTP contract is in
+[`docs/API.md`](API.md); UI behavior is in [`docs/UI.md`](UI.md). The next gates are deeper
+analytics, AI reports, Playwright/axe coverage, and the v0.1.0 release decision.

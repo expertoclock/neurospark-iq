@@ -10,11 +10,14 @@ server during an attempt.
 | -------- | --------------------------- | ------------ | ---------------------- |
 | `POST`   | `/api/profiles`             | yes          | 10 / 10 min per client |
 | `GET`    | `/api/profiles/me`          | no           | 120 / min per profile  |
+| `PATCH`  | `/api/profiles/me`          | yes          | 30 / hour per profile  |
 | `DELETE` | `/api/profiles/me`          | yes          | 3 / hour per profile   |
 | `GET`    | `/api/profiles/me/export`   | no           | 5 / hour per profile   |
 | `POST`   | `/api/attempts`             | yes          | 12 / hour per profile  |
+| `GET`    | `/api/attempts`             | no           | 60 / min per profile   |
 | `GET`    | `/api/attempts/:id`         | no           | 240 / min per profile  |
 | `POST`   | `/api/attempts/:id/answers` | yes          | 120 / min per profile  |
+| `GET`    | `/api/leaderboard`          | no           | 120 / min per client   |
 
 Profile creation also has a global ceiling of 300 requests per 10 minutes. Rate limits are
 in-memory and assume one app process. Behind a reverse proxy, forward `X-Forwarded-For` and make
@@ -44,10 +47,13 @@ Request:
 label is derived from the avatar and profile id. Kids profiles always store
 `leaderboardOptIn = false`.
 
-`GET /api/profiles/me` returns the profile. `DELETE /api/profiles/me` cascades attempts, items, and
-leaderboard rows, then clears the cookie. `GET /api/profiles/me/export` returns the profile,
-attempts, results, responses, and latencies as a downloadable JSON file; it excludes answer keys,
-analysis, and solution traces.
+`GET /api/profiles/me` returns the profile. `PATCH /api/profiles/me` accepts
+`{"leaderboardOptIn": true|false}`; turning it off deletes the profile's leaderboard rows,
+turning it on backfills the best completed attempt for each mode. Kids profiles cannot opt in.
+`DELETE /api/profiles/me` cascades attempts, items, and leaderboard rows, then clears the cookie.
+`GET /api/profiles/me/export` returns the profile, attempts, results, responses, latencies, and
+opt-in leaderboard rows as a downloadable JSON file; it excludes answer keys, analysis, and
+solution traces.
 
 ## Attempt lifecycle
 
@@ -126,7 +132,9 @@ The API does not reveal whether an in-progress answer was correct. The final ans
 `result` and `item: null`.
 
 `GET /api/attempts/:id` rehydrates the current item after a refresh. Completed attempts return the
-stored result.
+stored result. `GET /api/attempts` returns the owned attempt ledger, newest first, with mode,
+status, timestamps, IQ/percentile/tier, validity, θ/SE, and answered/total counts; it does not
+include item payloads or answer keys.
 
 ## Grading and idempotency
 
@@ -197,6 +205,29 @@ server value.
 
 Full-scale θ is primary. Domain values are experimental indices with visible intervals, not five
 independent IQs. See [`PSYCHOMETRICS.md`](PSYCHOMETRICS.md).
+
+## Leaderboard
+
+`GET /api/leaderboard` is public and returns a filtered demo-cohort ranking:
+
+```http
+GET /api/leaderboard?mode=standard&ageGroup=all&domain=overall&limit=25
+```
+
+- `mode`: `quick`, `standard`, or `deep`.
+- `ageGroup`: `all`, `kids`, `teens`, `adults`, or `seniors`.
+- `domain`: `overall` or `Gf`/`Gv`/`Gq`/`Gwm`/`Gs`.
+- `limit`: 5–100; default 25.
+
+Overall boards rank `iq`; domain boards rank `domainIndex`. Ties break on percentile, then earlier
+`createdAt`. Synthetic demo rows carry `isSynthetic: true`. Real rows are written only for profiles
+that opt in, and only the best score per profile/mode/board is kept. Responses include rank,
+nickname, avatar, age group, mode, board, IQ/percentile/tier, domain index/percentile when
+relevant, and the synthetic flag. Profile IDs and attempt IDs are not exposed.
+
+The response also includes `total` (all matching rows, not just the returned page) and
+`isDemo: true`. Leaderboard data is clearly demo data; do not present it as a representative norm
+sample.
 
 ## Errors
 

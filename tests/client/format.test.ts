@@ -4,10 +4,12 @@ import {
   INSTRUCTION_COPY,
   VALIDITY_COPY,
   VALIDITY_FLAG_COPY,
+  ageGroupLabel,
   domainMeta,
   formatDuration,
   formatPercentileLabel,
   formatSeconds,
+  formatTimestamp,
   modeMeta,
   tierLabel,
 } from '@/lib/client/format';
@@ -35,6 +37,14 @@ describe('client formatting and copy', () => {
     expect(formatSeconds(999)).toBe('1s');
     expect(formatSeconds(1_000)).toBe('1s');
     expect(formatSeconds(1_500)).toBe('2s');
+  });
+
+  it('formats timestamps and age-group labels', () => {
+    expect(formatTimestamp(Date.UTC(2026, 0, 2, 3, 4))).toBe('2 Jan 2026, 03:04');
+    expect(ageGroupLabel('all')).toBe('All ages');
+    expect(ageGroupLabel('kids')).toBe('Kids');
+    expect(ageGroupLabel('adults')).toBe('Adults');
+    expect(ageGroupLabel('seniors')).toBe('Seniors');
   });
 
   it('covers every instruction, validity level, and validity flag', () => {

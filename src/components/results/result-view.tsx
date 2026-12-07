@@ -11,6 +11,7 @@ import {
   RotateCcw,
   Sparkles,
   Trash2,
+  Trophy,
 } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
@@ -253,13 +254,23 @@ export function ResultView({
           <Logo className="size-10" />
           <span className="font-display text-lg font-black tracking-tight">NeuroSpark</span>
         </Link>
-        <Link
-          href="/onboarding"
-          className="text-muted hover:text-ink inline-flex min-h-11 items-center gap-2 text-sm font-bold"
-        >
-          <RotateCcw className="size-4" aria-hidden="true" />
-          Retake
-        </Link>
+        <div className="flex items-center gap-4 text-sm font-bold">
+          <Link
+            href="/leaderboard"
+            aria-label="Leaderboard"
+            className="text-muted hover:text-ink inline-flex min-h-11 items-center gap-1.5"
+          >
+            <Trophy className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Leaderboard</span>
+          </Link>
+          <Link
+            href="/onboarding"
+            className="text-muted hover:text-ink inline-flex min-h-11 items-center gap-2"
+          >
+            <RotateCcw className="size-4" aria-hidden="true" />
+            Retake
+          </Link>
+        </div>
       </header>
 
       <main className="mx-auto w-full max-w-3xl px-4 pb-12 sm:px-6">

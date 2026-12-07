@@ -31,6 +31,7 @@ import {
 import {
   attemptItems,
   attempts,
+  leaderboardEntries,
   profiles,
   type AttemptItem,
   type JsonRecord,
@@ -269,6 +270,56 @@ describe('assessment service', () => {
     });
     expect(attempt?.iq).toBeGreaterThan(100);
     expect(attempt?.domainScores).not.toBeNull();
+  });
+
+  it('writes opt-in leaderboard rows when the attempt completes', async () => {
+    const profile = await makeProfile({ leaderboardOptIn: true });
+    let state = await startAttempt(profile.id);
+    let now = 20_000;
+    let completed: SubmitAnswerResultDto | undefined;
+
+    for (let index = 0; index < 12; index += 1) {
+      const item = state.item;
+
+      if (!item) {
+        throw new Error(`Missing item at ordinal ${index}.`);
+      }
+
+      const row = await itemRow(item.id);
+      now += 5_000;
+      const result = await submitAnswer(handle.db, {
+        attemptId: state.attempt.id,
+        profileId: profile.id,
+        itemId: item.id,
+        response: answerKeyFor(row),
+        now,
+      });
+
+      if (index < 11) {
+        state = { attempt: result.attempt, item: result.item, result: null };
+      } else {
+        completed = result;
+      }
+    }
+
+    if (!completed?.result) {
+      throw new Error('Expected a completed result.');
+    }
+
+    const rows = await handle.db
+      .select()
+      .from(leaderboardEntries)
+      .where(eq(leaderboardEntries.profileId, profile.id));
+    const overall = rows.find((row) => row.domain === 'overall');
+
+    expect(rows).toHaveLength(6);
+    expect(new Set(rows.map((row) => row.domain))).toEqual(new Set(['overall', ...DOMAIN_CODES]));
+    expect(overall?.iq).toBe(completed.result.iq);
+    expect(overall?.isSynthetic).toBe(false);
+    expect(rows.every((row) => row.mode === 'quick')).toBe(true);
+
+    const exported = await getProfileExport(handle.db, profile.id);
+    expect(exported.leaderboard).toHaveLength(6);
   });
 
   it('returns the stored next state for a replayed answer without advancing', async () => {

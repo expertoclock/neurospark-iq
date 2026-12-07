@@ -73,7 +73,8 @@ seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 dom
    transaction, updates EAP θ/SE, and selects the next item using Fisher information plus domain
    quotas. Duplicate submissions return the stored state without advancing.
 4. On completion, the server computes the final θ, demo-normed estimate, CI, percentile, tier,
-   domain indices, and validity, then persists the versioned result.
+   domain indices, and validity, then persists the versioned result. Opt-in profiles also update
+   their best overall/domain leaderboard rows.
 5. Results render from stored data. The AI report/hint routes are planned; they will stream
    structured JSON with a deterministic template fallback.
 
@@ -83,6 +84,8 @@ seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 dom
 - `/onboarding` creates or reuses the anonymous profile and starts an attempt.
 - `/play/[id]` server-loads the owned attempt for first paint, then runs the interaction client.
 - `/results/[id]` server-loads the stored result and renders the score ledger.
+- `/leaderboard` server-renders the public demo rankings and filters.
+- `/history` server-loads the signed profile's attempt ledger.
 
 Mutations still go through the API. The server pages read the signed cookie and the same owned
 attempt directly, avoiding a client loading round-trip.

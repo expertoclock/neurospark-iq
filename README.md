@@ -17,10 +17,9 @@ procedurally generated SVG puzzles, adapts item difficulty with IRT 2PL, and use
 small language model for optional coaching. Every scored answer is graded by deterministic
 code, never by the model.
 
-> **Status:** Phase 4 playable UI. The five visual domains, IRT scoring, assessment API, and the
-> onboarding → play → result flow are implemented with 136 tests; reports, leaderboard, history,
-> E2E coverage, and the local AI coach remain. The app is now playable end-to-end, with demo norms
-> and clearly labeled experimental domain indices.
+> **Status:** Phase 5 leaderboard and history. The five visual domains, IRT scoring, assessment API,
+> playable flow, demo leaderboard, and attempt ledger are implemented with 149 tests; deeper
+> analytics, reports, E2E coverage, and the local AI coach remain.
 
 ---
 
@@ -41,12 +40,16 @@ huge visual puzzles, honest confidence intervals, and no clinical theater.
 - **Playable client:** avatar/age onboarding, mode and calm-mode selection, five puzzle
   interactions, server-authoritative timing, and a result screen with interval, tier, domain
   snapshot, validity note, and data download/delete.
+- **Demo leaderboard:** opt-in best-score rankings with mode, age, and per-domain boards; synthetic
+  entries are visibly marked.
+- **Attempt history:** a stored ledger of completed, in-progress, and abandoned runs with
+  estimates, intervals, validity, and resume/result links.
 - **Local AI coach (next):** `lfm3:1.7b` via Ollama for age-adapted reports, hints, and an optional
   bonus round — with a deterministic template fallback that always works.
 - **Visual-first UI:** giant answer tiles, keyboard shortcuts, calm mode, colorblind-safe shape and
   pattern differences, kids theme, system dark theme, and an installable PWA (next).
-- **Honest analytics (next):** gauge, bell curve, domain radar, adaptive trajectory, speed/accuracy
-  profile, history, and a leaderboard with clearly marked demo data.
+- **Deeper analytics (next):** gauge, bell curve, domain radar, adaptive trajectory, and
+  speed/accuracy curves beyond the current result ledger and history.
 
 ## Quick start (development)
 
@@ -65,9 +68,12 @@ The playable flow is:
 1. `/onboarding` — pick an avatar and age group, then a mode and calm-mode preference.
 2. `/play/[id]` — the server loads the owned attempt; the client runs the puzzle interaction.
 3. `/results/[id]` — the server loads the stored score and the client renders the result ledger.
+4. `/leaderboard` — demo-cohort rankings with mode, age, and per-domain filters.
+5. `/history` — the signed profile's attempt ledger with resume/result links.
 
-`pnpm db:migrate` applies the attempt-snapshot migrations. The API contract is documented in
-[`docs/API.md`](docs/API.md); UI behavior and known gaps are in [`docs/UI.md`](docs/UI.md).
+`pnpm db:migrate` applies the attempt-snapshot migrations. `pnpm db:seed` creates the marked
+synthetic leaderboard cohort. The API contract is documented in [`docs/API.md`](docs/API.md); UI
+behavior and known gaps are in [`docs/UI.md`](docs/UI.md).
 
 ### Docker
 
