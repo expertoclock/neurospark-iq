@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { validateBank } from '@/lib/puzzles/core/bank';
 import { sceneFingerprint } from '@/lib/puzzles/core/canonical';
 import { ClientPuzzleItemSchema } from '@/lib/puzzles/core/contracts';
-import { performance } from 'node:perf_hooks';
 
 import { buildGfBank, GF_BANK_SIZE } from '@/lib/puzzles/gf/bank';
 import { createGfSpec, generateGfItem } from '@/lib/puzzles/gf/generator';
@@ -89,20 +88,12 @@ describe('Gf progressive matrix generator', () => {
   });
 
   it('keeps ten thousand seeds solvable with exactly one matching option', () => {
-    const total = 10_000;
-    let slowestMs = 0;
-
-    for (let index = 0; index < total; index += 1) {
+    for (let index = 0; index < 10_000; index += 1) {
       const seed = `property-${String(index).padStart(5, '0')}`;
-      const startedAt = performance.now();
       const item = generate(seed);
-      const elapsed = performance.now() - startedAt;
-      slowestMs = Math.max(slowestMs, elapsed);
 
       assertValid(seed, item);
     }
-
-    expect(slowestMs).toBeLessThan(25);
   }, 120_000);
 
   it('covers every attribute across generated rule sets', () => {

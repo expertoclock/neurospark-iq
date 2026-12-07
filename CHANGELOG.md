@@ -68,6 +68,8 @@ All notable changes to this project are documented here. The format follows
 - Launch pack with real Docker screenshots at mobile and desktop widths, a 60-second demo script,
   honest Show HN/Reddit/X drafts, a Discussions welcome post, a sponsor shortlist, and scoped
   good-first-issue definitions.
+- Generator property tests now assert correctness only; wall-clock budgets moved to
+  `pnpm bench:puzzles` so coverage runs cannot fail on a slow CI runner.
 
 ### Planned
 
