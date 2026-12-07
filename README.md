@@ -29,6 +29,24 @@ Most online IQ tests are either text-heavy quizzes or opaque score generators. N
 an attempt to make a serious psychometric-style assessment feel like a clean, tactile game:
 huge visual puzzles, honest confidence intervals, and no clinical theater.
 
+## See it
+
+<p align="center">
+  <img src="docs/screenshots/landing-1440.png" alt="NeuroSpark IQ landing page with a visual matrix motif" width="760" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/play-390.png" alt="A generated Gf matrix puzzle on a phone" width="290" />
+  <img src="docs/screenshots/result-390.png" alt="A result screen with an IQ estimate, 95% interval, and coach note" width="290" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/leaderboard-1440.png" alt="The demo-cohort leaderboard with synthetic entries marked" width="760" />
+</p>
+
+Screenshots are from the Docker build. The result is a **demo-norm estimate**, not a clinical
+score; the leaderboard is a synthetic demo cohort.
+
 ## Experience roadmap
 
 - **Five visual domains:** fluid reasoning, visual-spatial processing, pattern/sequence logic,
@@ -138,7 +156,9 @@ deterministic engine contract is documented in [`docs/PUZZLE_ENGINE.md`](docs/PU
 Every session and contribution follows [`AGENTS.md`](AGENTS.md): deterministic grading, no
 client-side answer keys, mobile-first accessibility, honest norms, and a 2 vCPU Docker budget.
 The repository automation and honest badge strategy are documented in
-[`docs/GITHUB_BADGES_PLAYBOOK.md`](docs/GITHUB_BADGES_PLAYBOOK.md).
+[`docs/GITHUB_BADGES_PLAYBOOK.md`](docs/GITHUB_BADGES_PLAYBOOK.md). The launch pack, demo script,
+and honest community drafts are in [`docs/LAUNCH.md`](docs/LAUNCH.md); the pinned Discussion
+welcome post is in [`docs/DISCUSSIONS.md`](docs/DISCUSSIONS.md).
 
 ## Contributing
 

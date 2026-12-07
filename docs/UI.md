@@ -133,6 +133,8 @@ stay in one place.
   overflow.
 - Coach note verified end-to-end at 390 px with the live `lfm3:1.7b` model, and at 320, 390, and
   1440 px with the template fallback; no horizontal overflow.
+- Launch screenshots captured from a real 12-item run: 116, 86th percentile, 1m53s, valid timing,
+  9/12 correct. The set is in [`screenshots/`](screenshots/).
 - Leaderboard and history also checked at 320 px with no horizontal overflow.
 - Opt-out removed all six real leaderboard rows; opt-in backfilled the best completed attempt;
   profile deletion cascaded attempts, items, and leaderboard rows.

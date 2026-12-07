@@ -19,11 +19,80 @@ badge.
 
 - Public MIT repository with README, license, contributing, security, CoC, changelog, and
   architecture notes.
-- Real merged PRs for the foundation, data layer, and Docker runtime.
+- 16 merged PRs, including the deterministic engine, five domain generators, IRT scoring,
+  assessment API, playable UI, leaderboard, history, and AI coach report.
 - CI, Docker CI, CodeQL, Lighthouse, release, publish, labeler, Dependabot, issue forms, and PR
   template.
 - Lite/full Docker stacks, migrations, demo seed, model bootstrap, backup, and benchmark.
+- Discussions enabled with Announcements, General, Ideas, Polls, Q&A, and Show and tell.
 - Branch protection and repository settings are configured after the CI workflows are green.
+
+## Current achievement status (2026-12-08)
+
+| Achievement         | Status              | Evidence                                                                                                            |
+| ------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Pull Shark          | Earned — base badge | 16 merged PRs; the 16-PR bronze threshold is met, but the profile still renders the base art (GitHub tiers can lag) |
+| Quickdraw           | Earned              | Public profile badge                                                                                                |
+| YOLO                | Earned              | Public profile badge; PR #19 also merged with zero reviews                                                          |
+| Starstruck          | Not earned          | 0 stars on the repository; needs 16                                                                                 |
+| Galaxy Brain        | Not earned          | Discussions are enabled; 0 accepted answers                                                                         |
+| Pair Extraordinaire | Not earned          | No merged PR with a co-author yet                                                                                   |
+| Public Sponsor      | Not earned          | No public GitHub Sponsors payment                                                                                   |
+
+The profile is the source of truth. Achievements can be hidden or delayed; check
+[your profile](https://github.com/expertoclock?tab=achievements) after a qualifying action.
+
+## Remaining badges: honest next action
+
+| Badge               | Next action                                                         | Where                              |
+| ------------------- | ------------------------------------------------------------------- | ---------------------------------- |
+| Starstruck          | Publish a demo and use the launch pack; 16 stars on one repo        | [`LAUNCH.md`](LAUNCH.md)           |
+| Galaxy Brain        | Answer two real Q&A threads; get accepted answers                   | [`DISCUSSIONS.md`](DISCUSSIONS.md) |
+| Pair Extraordinaire | Pair with a real contributor on a scoped issue and co-author the PR | Good first issues below            |
+| Public Sponsor      | Sponsor a maintainer of a dependency you use, publicly              | Shortlist below                    |
+
+## Sponsor shortlist
+
+These maintainers have active GitHub Sponsors listings and are connected to dependencies this
+project actually uses. Verify the current tiers and terms before sponsoring; pick one whose work
+you rely on.
+
+- [Colin McDonnell (`colinhacks`)](https://github.com/sponsors/colinhacks) — Zod.
+- [shadcn (`shadcn`)](https://github.com/sponsors/shadcn) — shadcn/ui and the component patterns.
+- [Drizzle Team (`drizzle-team`)](https://github.com/sponsors/drizzle-team) — Drizzle ORM.
+- [Vitest (`vitest-dev`)](https://github.com/sponsors/vitest-dev) — Vitest.
+- [Theo Browne (`t3dotgg`)](https://github.com/sponsors/t3dotgg) — Next.js ecosystem education,
+  not a direct dependency.
+
+Public Sponsor requires a **public** sponsorship; private sponsorships do not count. The smallest
+tier is enough. Do not sponsor someone just for the badge if you do not value their work.
+
+## Good first issues to create
+
+Create these only after the launch docs are on `main`, so links resolve. Use the existing labels.
+
+1. **`docs: document running the web app against host Ollama`**
+   Labels: `documentation`, `good first issue`, `devops`.
+   Scope: add a short host-dev section to `docs/DOCKER.md` showing
+   `OLLAMA_BASE_URL=http://127.0.0.1:11434 pnpm dev`, explain why `.env` may point at the Docker
+   hostname, and add a troubleshooting entry.
+
+2. **`feat: add a keyboard shortcuts help sheet`**
+   Labels: `ui`, `good first issue`, `accessibility`.
+   Scope: a small dialog or popover listing the existing choice and N-back shortcuts, opened by
+   `?` or a help button, with a focus trap and no new dependency.
+
+3. **`test: add Playwright smoke coverage for the quick flow`**
+   Labels: `tests`, `help wanted`.
+   Scope: onboarding → quick mode → one answer → result, plus a 390 px and 1440 px assertion.
+   Keep it in the existing CI path; this is a pairing candidate for Pair Extraordinaire.
+
+4. **`a11y: add axe checks to onboarding and results`**
+   Labels: `accessibility`, `help wanted`, `tests`.
+   Scope: after the Playwright harness lands, add axe checks and fail on serious/critical issues.
+
+Do not open the issues until the docs are merged. Pair with the contributor on #3 if they want
+help; that is the honest route to Pair Extraordinaire.
 
 ## Workflow badges to display
 
@@ -69,10 +138,11 @@ of writing; verify before chasing them.
 
 ### Pull Shark
 
-The roadmap is already split into real PRs. Continue with one meaningful slice per PR: puzzle
-core, five domain generators, IRT engine, assessment API, LLM provider, AI reports, onboarding,
-game shell, accessibility, results, coach report, share/history, leaderboard, E2E, launch.
-At 16 merged PRs the bronze tier is legitimate. At 128 it becomes a long-term community effort.
+The roadmap is already split into real PRs. You are at 16 merged PRs, so the bronze threshold is
+met. The profile still shows the base badge at the time of writing; GitHub can take time to render
+a new tier. Silver requires 128; that is a long-term community effort, not a reason to open tiny
+PRs. Continue with one meaningful slice per PR: analytics, E2E, accessibility, launch, and the
+remaining AI surfaces.
 
 Do not open tiny PRs purely to inflate the count. Each PR should have tests, a clear scope, and a
 reason to exist.
@@ -103,15 +173,16 @@ co-authored PRs.
 
 ### Galaxy Brain
 
-Enable Discussions and create Q&A categories. Answer real questions about psychometrics, Docker,
+Discussions are enabled with a Q&A category. Answer real questions about psychometrics, Docker,
 accessibility, or the puzzle engine. Accepted answers count; self-answering or voting rings do
-not. Thresholds: 2 / 8 / 16 / 32.
+not. Thresholds: 2 / 8 / 16 / 32. The pinned welcome post and moderation rules are in
+[`DISCUSSIONS.md`](DISCUSSIONS.md).
 
 ### Starstruck
 
 16 / 128 / 512 / 4096 stars on one repository. This is earned by making the project genuinely
-useful and shareable. Never buy stars or trade stars. A good launch post, a clear README, and a
-working demo are the honest path.
+useful and shareable. Never buy stars or trade stars. The launch pack, honest drafts, and demo
+checklist are in [`LAUNCH.md`](LAUNCH.md).
 
 ### Public Sponsor
 
@@ -122,10 +193,10 @@ self-awarded. `FUNDING.yml` stays disabled until the maintainer has an active Sp
 
 ### Discussions
 
-1. Settings → General → Features → Discussions.
-2. Categories: Announcements, Q&A, Show & Tell, Ideas, Polls.
-3. Welcome post: what the project is, what is honest about the norms, and where to ask questions.
-4. Keep bug reports in Issues; use Discussions for open-ended questions and show-and-tell.
+Already enabled. Categories: Announcements, General, Ideas, Polls, Q&A, Show & Tell.
+
+1. Post the pinned welcome discussion from [`DISCUSSIONS.md`](DISCUSSIONS.md).
+2. Keep bug reports in Issues; use Discussions for open-ended questions and show-and-tell.
 
 ### Projects
 
