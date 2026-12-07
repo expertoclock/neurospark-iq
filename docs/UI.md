@@ -65,6 +65,17 @@ stay in one place.
 - Download and delete actions for the anonymous profile.
 - Explicit note when calm mode was used, because speed items were untimed.
 
+## Coach note
+
+- The result page includes an opt-in **Coach note** card; it never loads automatically.
+- `useObject` consumes the single JSON chunk from `POST /api/attempts/:id/report` with the shared
+  Zod schema. The UI shows a loading state rather than claiming token-by-token streaming.
+- A model report is labeled **Local AI**; the deterministic fallback is labeled **Offline summary**.
+- The card renders only schema text fields, never HTML. It includes the demo disclaimer.
+- If the request errors, the client automatically requests the fallback once. If that also fails,
+  the card shows retry buttons for the coach and the offline summary.
+- The report never changes the score, validity, or leaderboard entry.
+
 ## Leaderboard
 
 - Server-rendered filters for mode, age group, and board (overall plus five domain indices).
@@ -120,6 +131,8 @@ stay in one place.
 - Profile delete cleared the cookie and removed access to the attempt.
 - Leaderboard and history verified at 390 and 1440 px with a real opt-in attempt; no horizontal
   overflow.
+- Coach note verified end-to-end at 390 px with the live `lfm3:1.7b` model, and at 320, 390, and
+  1440 px with the template fallback; no horizontal overflow.
 - Leaderboard and history also checked at 320 px with no horizontal overflow.
 - Opt-out removed all six real leaderboard rows; opt-in backfilled the best completed attempt;
   profile deletion cascaded attempts, items, and leaderboard rows.
@@ -129,7 +142,8 @@ stay in one place.
 
 - No Playwright/axe suite yet; responsive verification is manual and class-level.
 - No sound toggle or synthesized audio yet.
-- No AI report/hint or PWA install flow yet.
+- No AI hints or optional AI bonus round yet; the coach note is the only model surface.
+- No PWA install flow yet.
 - No bell-curve, domain-radar, adaptive-trajectory, or speed/accuracy charts yet; history and the
   leaderboard are the first analytics surfaces.
 - High-contrast mode is not a separate toggle; kids and OS-dark palettes are implemented.

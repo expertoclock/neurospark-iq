@@ -75,8 +75,9 @@ seed creates 600 synthetic samples across 4 age brackets and 3 modes, plus 5 dom
 4. On completion, the server computes the final θ, demo-normed estimate, CI, percentile, tier,
    domain indices, and validity, then persists the versioned result. Opt-in profiles also update
    their best overall/domain leaderboard rows.
-5. Results render from stored data. The AI report/hint routes are planned; they will stream
-   structured JSON with a deterministic template fallback.
+5. Results render from stored data. The optional coach report calls the local Ollama model through
+   a single-concurrency queue, validates strict structured output, and falls back to a deterministic
+   template on every failure path.
 
 ## Client routes
 
@@ -107,4 +108,4 @@ attempt directly, avoiding a client loading round-trip.
 - [`docs/PSYCHOMETRICS.md`](docs/PSYCHOMETRICS.md) — 2PL model, EAP, CAT, demo norms, validity.
 - [`docs/API.md`](docs/API.md) — profile cookie, attempt lifecycle, timing, idempotency, errors.
 - [`docs/UI.md`](docs/UI.md) — play/result routes, interactions, visual system, known gaps.
-- `docs/LLM.md` — added as its phase lands.
+- [`docs/LLM.md`](docs/LLM.md) — coach report, prompt data, guardrails, queue, fallback, latency.

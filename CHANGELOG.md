@@ -59,10 +59,15 @@ All notable changes to this project are documented here. The format follows
 - Demo leaderboard and attempt history: public mode/age/domain rankings, opt-in best-score sync,
   preference switching with backfill/removal, and a server-rendered attempt ledger.
 - 13 leaderboard/history service and route tests; client timestamp/age-label coverage.
+- Optional AI coach note on completed results: strict structured report schema, AI SDK 7
+  `streamText`/`Output.object` with `ai-sdk-ollama`, deterministic template fallback, FIFO
+  single-concurrency queue with a 40-second budget, profile rate limit, language and numeric
+  guards, `ai_events` telemetry, and a `useObject` result card.
+- 26 AI contract, queue, health, numeric-guard, report-service, and report-route tests; live
+  `lfm3:1.7b` verification at ~18–21 seconds.
 
 ### Planned
 
-- Docker multi-stage runtime, compose modules, lite mode, and Makefile.
-- Deterministic puzzle engine and IRT 2PL adaptive scoring.
-- Local LLM provider with deterministic fallback.
-- Mobile-first game experience, results dashboard, history, and leaderboard.
+- AI hints and the optional AI bonus round.
+- Playwright/axe coverage and deeper result analytics.
+- PWA install flow and synthesized audio.
