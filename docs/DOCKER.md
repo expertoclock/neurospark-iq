@@ -31,6 +31,18 @@ docker compose -f compose.yaml up -d --build       # full
 docker compose -f compose.lite.yaml up -d --build  # lite
 ```
 
+### Published image
+
+`v0.1.0` is published for `linux/amd64` and `linux/arm64`:
+
+```bash
+docker pull ghcr.io/expertoclock/neurospark-iq:0.1.0
+```
+
+The package is public and anonymous pulls work. The image is the standalone web app; it still
+needs `DATABASE_URL`, `APP_SECRET`, `APP_URL`, and an Ollama endpoint when `LLM_ENABLED=true`. Use
+the Compose files for a working database, migrator, and model sidecar.
+
 ## Topology
 
 ```text

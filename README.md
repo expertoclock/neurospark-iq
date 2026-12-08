@@ -4,6 +4,8 @@
 [![Docker CI](https://github.com/expertoclock/neurospark-iq/actions/workflows/docker-ci.yml/badge.svg?branch=main)](https://github.com/expertoclock/neurospark-iq/actions/workflows/docker-ci.yml)
 [![CodeQL](https://github.com/expertoclock/neurospark-iq/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/expertoclock/neurospark-iq/actions/workflows/codeql.yml)
 [![Lighthouse](https://github.com/expertoclock/neurospark-iq/actions/workflows/lighthouse.yml/badge.svg?branch=main)](https://github.com/expertoclock/neurospark-iq/actions/workflows/lighthouse.yml)
+[![Release](https://img.shields.io/github/v/release/expertoclock/neurospark-iq?display_name=tag&sort=semver)](https://github.com/expertoclock/neurospark-iq/releases)
+[![GHCR](https://img.shields.io/badge/GHCR-ghcr.io%2Fexpertoclock%2Fneurospark--iq-2496ed?logo=github)](https://github.com/expertoclock/neurospark-iq/pkgs/container/neurospark-iq)
 
 ![License](https://img.shields.io/badge/license-MIT-6c5ce7)
 ![Next.js](https://img.shields.io/badge/Next.js-16.5-000000)

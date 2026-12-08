@@ -1,5 +1,8 @@
 # Discussions
 
+Pinned welcome post:
+[github.com/expertoclock/neurospark-iq/discussions/25](https://github.com/expertoclock/neurospark-iq/discussions/25)
+
 Discussions are enabled with six categories: Announcements, General, Ideas, Polls, Q&A, and Show
 and tell. Use this page for the pinned welcome post and the first-week prompts.
 

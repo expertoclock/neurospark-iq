@@ -67,32 +67,23 @@ you rely on.
 Public Sponsor requires a **public** sponsorship; private sponsorships do not count. The smallest
 tier is enough. Do not sponsor someone just for the badge if you do not value their work.
 
-## Good first issues to create
+## Good first issues (created)
 
-Create these only after the launch docs are on `main`, so links resolve. Use the existing labels.
+These are live:
 
-1. **`docs: document running the web app against host Ollama`**
+1. [#21 — `docs: document running the web app against host Ollama`](https://github.com/expertoclock/neurospark-iq/issues/21)
    Labels: `documentation`, `good first issue`, `devops`.
-   Scope: add a short host-dev section to `docs/DOCKER.md` showing
-   `OLLAMA_BASE_URL=http://127.0.0.1:11434 pnpm dev`, explain why `.env` may point at the Docker
-   hostname, and add a troubleshooting entry.
 
-2. **`feat: add a keyboard shortcuts help sheet`**
+2. [#22 — `feat: add a keyboard shortcuts help sheet`](https://github.com/expertoclock/neurospark-iq/issues/22)
    Labels: `ui`, `good first issue`, `accessibility`.
-   Scope: a small dialog or popover listing the existing choice and N-back shortcuts, opened by
-   `?` or a help button, with a focus trap and no new dependency.
 
-3. **`test: add Playwright smoke coverage for the quick flow`**
+3. [#24 — `test: add Playwright smoke coverage for the quick flow`](https://github.com/expertoclock/neurospark-iq/issues/24)
    Labels: `tests`, `help wanted`.
-   Scope: onboarding → quick mode → one answer → result, plus a 390 px and 1440 px assertion.
-   Keep it in the existing CI path; this is a pairing candidate for Pair Extraordinaire.
 
-4. **`a11y: add axe checks to onboarding and results`**
+4. [#23 — `a11y: add axe checks to onboarding and results`](https://github.com/expertoclock/neurospark-iq/issues/23)
    Labels: `accessibility`, `help wanted`, `tests`.
-   Scope: after the Playwright harness lands, add axe checks and fail on serious/critical issues.
 
-Do not open the issues until the docs are merged. Pair with the contributor on #3 if they want
-help; that is the honest route to Pair Extraordinaire.
+Pair with the contributor on #24 if they want help; that is the honest route to Pair Extraordinaire.
 
 ## Workflow badges to display
 
@@ -118,8 +109,9 @@ Coverage: add a Codecov badge only after the repository is connected and the upl
 Lighthouse: the workflow uploads real LHCI artifacts; a public dashboard badge needs an LHCI
 server or a stable external URL. Until then, link the Actions run rather than inventing a badge.
 
-GHCR: after the first `v*.*.*` tag, make the package public and add the GHCR pulls badge if it
-resolves. Never publish an image before the license and security checks are in place.
+GHCR: the first `v*.*.*` tag published `ghcr.io/expertoclock/neurospark-iq` for
+`linux/amd64` and `linux/arm64`. The package is public and anonymous pulls work; the README badge
+links to the package. Never publish an image before the license and security checks are in place.
 
 ## Achievements: real thresholds
 
