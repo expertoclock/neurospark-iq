@@ -72,10 +72,12 @@ All notable changes to this project are documented here. The format follows
   `pnpm bench:puzzles` so coverage runs cannot fail on a slow CI runner.
 - `v0.1.0` container image published to public GHCR for `linux/amd64` and `linux/arm64`, with a
   README badge and pull instructions.
-- Playwright smoke coverage for landing, onboarding, one answered item, leaderboard, and a
-  completed result at 390 and 1440 px, plus axe checks that fail on serious/critical findings.
+- Playwright smoke coverage for landing, onboarding, one answered item, leaderboard, a completed
+  result, and the keyboard help dialog at 390 and 1440 px, plus axe checks that fail on
+  serious/critical findings.
 - Real accessibility fixes found by axe: violet text contrast, onboarding progress semantics, and
   avatar accessible-name mismatches.
+- Keyboard shortcuts help sheet with a focus trap, `?` trigger, Escape close, and focus return.
 - Dedicated `E2E` CI job with Playwright Chromium, traces, screenshots, and failure artifacts.
 
 ### Planned

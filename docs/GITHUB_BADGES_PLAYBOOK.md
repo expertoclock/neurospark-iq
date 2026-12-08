@@ -69,15 +69,10 @@ tier is enough. Do not sponsor someone just for the badge if you do not value th
 
 ## Contributor issues
 
-- [#22 — `feat: add a keyboard shortcuts help sheet`](https://github.com/expertoclock/neurospark-iq/issues/22)
-  remains open with `ui`, `good first issue`, and `accessibility`.
-- [#21](https://github.com/expertoclock/neurospark-iq/issues/21) closed after the host-Ollama guide
-  in PR #26.
-- [#23](https://github.com/expertoclock/neurospark-iq/issues/23) and
-  [#24](https://github.com/expertoclock/neurospark-iq/issues/24) close with the Playwright/axe
-  slice; keep the E2E job green.
-
-Pair with a contributor on #22 if they want help; that is the honest route to Pair Extraordinaire.
+- All current contributor issues are closed: #21 (host Ollama), #22 (keyboard shortcuts), #23
+  (axe), and #24 (Playwright) shipped.
+- The next step for Pair Extraordinaire is to create a new scoped follow-up and genuinely pair
+  with a contributor on it.
 
 ## Workflow badges to display
 
