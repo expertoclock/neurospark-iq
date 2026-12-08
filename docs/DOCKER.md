@@ -131,6 +131,31 @@ APP_URL=http://192.168.1.10:3000
 Use the host’s actual LAN IP and a trusted network. Never expose the app or Ollama directly to
 the public internet without a reverse proxy, TLS, and authentication.
 
+## Host development with Ollama
+
+If your `.env` is copied from `.env.example`, `OLLAMA_BASE_URL` points to
+`http://ollama:11434`. The `ollama` service name resolves in Docker Compose, not
+when the app runs directly on your host. For a local Ollama installation, point
+the development server at its loopback address:
+
+```bash
+OLLAMA_BASE_URL=http://127.0.0.1:11434 LLM_ENABLED=true pnpm dev
+```
+
+Check that the local daemon is reachable and lists your configured `LLM_MODEL`:
+
+```bash
+curl --fail http://127.0.0.1:11434/api/tags
+```
+
+- `degraded-fallback`: Ollama is unreachable or the probe failed. Check that the
+  daemon is running and `OLLAMA_BASE_URL` uses the correct host address.
+- `model-missing`: Ollama answered, but the configured model is not installed.
+  Pull that model (for example, `ollama pull lfm3:1.7b` for the default).
+
+The report can fall back to its deterministic template. An Ollama failure alone
+does not turn `/api/health` into a `503`; the HTTP status depends on database health.
+
 ## GPU hosts
 
 ```bash
