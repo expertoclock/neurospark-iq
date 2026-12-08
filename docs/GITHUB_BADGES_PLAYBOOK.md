@@ -67,23 +67,17 @@ you rely on.
 Public Sponsor requires a **public** sponsorship; private sponsorships do not count. The smallest
 tier is enough. Do not sponsor someone just for the badge if you do not value their work.
 
-## Good first issues (created)
+## Contributor issues
 
-These are live:
+- [#22 — `feat: add a keyboard shortcuts help sheet`](https://github.com/expertoclock/neurospark-iq/issues/22)
+  remains open with `ui`, `good first issue`, and `accessibility`.
+- [#21](https://github.com/expertoclock/neurospark-iq/issues/21) closed after the host-Ollama guide
+  in PR #26.
+- [#23](https://github.com/expertoclock/neurospark-iq/issues/23) and
+  [#24](https://github.com/expertoclock/neurospark-iq/issues/24) close with the Playwright/axe
+  slice; keep the E2E job green.
 
-1. [#21 — `docs: document running the web app against host Ollama`](https://github.com/expertoclock/neurospark-iq/issues/21)
-   Labels: `documentation`, `good first issue`, `devops`.
-
-2. [#22 — `feat: add a keyboard shortcuts help sheet`](https://github.com/expertoclock/neurospark-iq/issues/22)
-   Labels: `ui`, `good first issue`, `accessibility`.
-
-3. [#24 — `test: add Playwright smoke coverage for the quick flow`](https://github.com/expertoclock/neurospark-iq/issues/24)
-   Labels: `tests`, `help wanted`.
-
-4. [#23 — `a11y: add axe checks to onboarding and results`](https://github.com/expertoclock/neurospark-iq/issues/23)
-   Labels: `accessibility`, `help wanted`, `tests`.
-
-Pair with the contributor on #24 if they want help; that is the honest route to Pair Extraordinaire.
+Pair with a contributor on #22 if they want help; that is the honest route to Pair Extraordinaire.
 
 ## Workflow badges to display
 

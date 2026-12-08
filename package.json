@@ -29,6 +29,8 @@
     "db:studio": "node scripts/ensure-data-dir.mjs && drizzle-kit studio",
     "db:seed": "node scripts/ensure-data-dir.mjs && tsx scripts/seed-demo.ts",
     "bench:puzzles": "tsx scripts/benchmark-puzzles.ts",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install --with-deps chromium",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build",
     "prepare": "husky"
   },
@@ -50,8 +52,10 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",

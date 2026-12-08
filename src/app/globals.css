@@ -6,7 +6,7 @@
   --color-ink: #0b1020;
   --color-muted: #5c6275;
   --color-line: #ded9cc;
-  --color-violet: #6c5ce7;
+  --color-violet: #6554e2;
   --color-violet-strong: #5546d6;
   --color-cyan: #00b8c7;
   --color-coral: #ff6b6b;
@@ -109,6 +109,10 @@
 
   .safe-top {
     padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .avatar-initial::before {
+    content: attr(data-initial);
   }
 }
 

@@ -135,6 +135,8 @@ stay in one place.
   1440 px with the template fallback; no horizontal overflow.
 - Launch screenshots captured from a real 12-item run: 116, 86th percentile, 1m53s, valid timing,
   9/12 correct. The set is in [`screenshots/`](screenshots/).
+- Playwright covers landing, onboarding, one answered item, the public leaderboard, and a completed
+  result at 390 and 1440 px. Axe reports zero serious/critical issues on onboarding and results.
 - Leaderboard and history also checked at 320 px with no horizontal overflow.
 - Opt-out removed all six real leaderboard rows; opt-in backfilled the best completed attempt;
   profile deletion cascaded attempts, items, and leaderboard rows.
@@ -142,7 +144,7 @@ stay in one place.
 
 ## Known gaps
 
-- No Playwright/axe suite yet; responsive verification is manual and class-level.
+- Playwright covers the smoke flow and axe; it does not yet exercise every puzzle interaction.
 - No sound toggle or synthesized audio yet.
 - No AI hints or optional AI bonus round yet; the coach note is the only model surface.
 - No PWA install flow yet.

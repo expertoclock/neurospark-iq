@@ -181,8 +181,8 @@ A change is done only when:
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm test`, and
   `pnpm build` pass.
 - New logic has tests. New generators have 10k-seed solvability tests.
-- UI changes have mobile + desktop Playwright coverage (once E2E exists) and an
-  axe check with no serious/critical issues.
+- UI changes have mobile + desktop Playwright coverage and an axe check with no
+  serious/critical issues.
 - Docker changes pass `docker compose config -q` and the lite smoke test.
 - No client response leaks answer keys or item parameters.
 - README/ARCHITECTURE/CHANGELOG are updated when behavior changes.
