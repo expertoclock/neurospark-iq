@@ -4,9 +4,18 @@ import { expect, type APIResponse, type BrowserContext, type Page } from '@playw
 const ORIGIN = 'http://localhost:3100';
 let profileCount = 0;
 
+type AttemptItem = {
+  id: string;
+  payload: {
+    interaction: {
+      kind: 'choice' | 'speed' | 'sequence' | 'nback';
+    };
+  };
+};
+
 type AttemptBody = {
   attempt: { id: string };
-  item: { id: string } | null;
+  item: AttemptItem | null;
 };
 
 async function expectOk(response: APIResponse, label: string): Promise<void> {
@@ -15,17 +24,11 @@ async function expectOk(response: APIResponse, label: string): Promise<void> {
   }
 }
 
-export async function expectNoHorizontalOverflow(page: Page): Promise<void> {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
-  );
-
-  expect(overflow).toBe(0);
-}
-
-export async function completeQuickAttempt(
-  context: BrowserContext,
-): Promise<{ attemptId: string; profileId: string }> {
+async function createAttempt(context: BrowserContext): Promise<{
+  profileId: string;
+  attemptId: string;
+  item: AttemptItem | null;
+}> {
   const request = context.request;
   profileCount += 1;
 
@@ -47,30 +50,54 @@ export async function completeQuickAttempt(
   });
   await expectOk(attemptResponse, 'Create attempt');
   const initial = (await attemptResponse.json()) as AttemptBody;
-  const attemptId = initial.attempt.id;
-  let item = initial.item;
+
+  return { profileId: profile.id, attemptId: initial.attempt.id, item: initial.item };
+}
+
+async function answerStored(
+  context: BrowserContext,
+  client: ReturnType<typeof createClient>,
+  attemptId: string,
+  item: AttemptItem,
+): Promise<AttemptItem | null> {
+  const rows = await client.execute({
+    sql: 'select answer_key from attempt_items where id = ?',
+    args: [item.id],
+  });
+  const row = rows.rows[0];
+
+  if (!row) {
+    throw new Error(`No stored answer key for ${item.id}`);
+  }
+
+  const answerKey = JSON.parse(String(row.answer_key));
+  const answerResponse = await context.request.post(`${ORIGIN}/api/attempts/${attemptId}/answers`, {
+    headers: { origin: ORIGIN },
+    data: { itemId: item.id, response: answerKey },
+  });
+  await expectOk(answerResponse, 'Submit answer');
+
+  return ((await answerResponse.json()) as AttemptBody).item;
+}
+
+export async function expectNoHorizontalOverflow(page: Page): Promise<void> {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+
+  expect(overflow).toBe(0);
+}
+
+export async function completeQuickAttempt(
+  context: BrowserContext,
+): Promise<{ attemptId: string; profileId: string }> {
+  const { profileId, attemptId, item: initialItem } = await createAttempt(context);
+  let item = initialItem;
   const client = createClient({ url: 'file:./data/e2e.db' });
 
   try {
     for (let step = 0; step < 20 && item; step += 1) {
-      const rows = await client.execute({
-        sql: 'select answer_key from attempt_items where id = ?',
-        args: [item.id],
-      });
-      const row = rows.rows[0];
-
-      if (!row) {
-        throw new Error(`No stored answer key for ${item.id}`);
-      }
-
-      const answerKey = JSON.parse(String(row.answer_key));
-      const answerResponse = await request.post(`${ORIGIN}/api/attempts/${attemptId}/answers`, {
-        headers: { origin: ORIGIN },
-        data: { itemId: item.id, response: answerKey },
-      });
-      await expectOk(answerResponse, 'Submit answer');
-      const answered = (await answerResponse.json()) as AttemptBody;
-      item = answered.item;
+      item = await answerStored(context, client, attemptId, item);
     }
   } finally {
     await client.close();
@@ -78,7 +105,32 @@ export async function completeQuickAttempt(
 
   expect(item).toBeNull();
 
-  return { attemptId, profileId: profile.id };
+  return { attemptId, profileId };
+}
+
+export async function startChoiceAttempt(context: BrowserContext): Promise<{ attemptId: string }> {
+  const { attemptId, item: initialItem } = await createAttempt(context);
+  let item = initialItem;
+
+  if (item?.payload.interaction.kind === 'choice') {
+    return { attemptId };
+  }
+
+  const client = createClient({ url: 'file:./data/e2e.db' });
+
+  try {
+    for (let step = 0; step < 20 && item; step += 1) {
+      item = await answerStored(context, client, attemptId, item);
+
+      if (item?.payload.interaction.kind === 'choice') {
+        return { attemptId };
+      }
+    }
+  } finally {
+    await client.close();
+  }
+
+  throw new Error('No choice item was served for the shortcuts test.');
 }
 
 export async function answerFirstItem(page: Page): Promise<void> {

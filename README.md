@@ -21,7 +21,7 @@ code, never by the model.
 
 > **Status:** Phase 6 AI coach. The five visual domains, IRT scoring, assessment API, playable flow,
 > demo leaderboard, attempt ledger, and optional local coach report are implemented with 175
-> unit/integration tests and 8 Playwright checks; deeper analytics, hints, and the AI bonus round
+> unit/integration tests and 10 Playwright checks; deeper analytics, hints, and the AI bonus round
 > remain.
 
 ---

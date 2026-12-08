@@ -17,6 +17,7 @@ import { Logo } from '@/components/brand/logo';
 import { buttonVariants } from '@/components/ui/button';
 
 import { ChoiceGrid } from './choice-grid';
+import { KeyboardHelp } from './keyboard-help';
 import { NbackRound } from './nback-round';
 import { SceneRenderer } from './scene-renderer';
 import { SequenceRound } from './sequence-round';
@@ -87,6 +88,15 @@ export function PlayRunner({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [helpItemId, setHelpItemId] = useState<string | null>(null);
+  const activeItemId = state.item?.id;
+  const helpOpen = activeItemId !== undefined && helpItemId === activeItemId;
+  const handleHelpOpenChange = useCallback(
+    (open: boolean) => {
+      setHelpItemId(open ? (activeItemId ?? null) : null);
+    },
+    [activeItemId],
+  );
   const kids = useKidsTheme();
   const submitting = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -207,11 +217,16 @@ export function PlayRunner({
             NeuroSpark
           </span>
         </Link>
-        <div className="text-right">
-          <p className="text-xs font-black tracking-[0.12em] uppercase">{mode.label}</p>
-          <p className="text-muted text-[0.7rem] font-semibold">
-            {state.attempt.answeredItems + 1} of {state.attempt.totalItems}
-          </p>
+        <div className="flex items-center gap-2">
+          {interaction.kind === 'choice' && (
+            <KeyboardHelp key={item.id} onOpenChange={handleHelpOpenChange} />
+          )}
+          <div className="text-right">
+            <p className="text-xs font-black tracking-[0.12em] uppercase">{mode.label}</p>
+            <p className="text-muted text-[0.7rem] font-semibold">
+              {state.attempt.answeredItems + 1} of {state.attempt.totalItems}
+            </p>
+          </div>
         </div>
       </header>
 
@@ -285,7 +300,7 @@ export function PlayRunner({
                 key={item.id}
                 options={interaction.options}
                 onSelect={selectOption}
-                disabled={pending}
+                disabled={pending || helpOpen}
                 zoom={optionZoom}
               />
             </div>

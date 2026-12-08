@@ -27,6 +27,8 @@ stay in one place.
   wider screens.
 - Each tile renders its own scene with a number badge and a semantic accessible name.
 - Number keys `1`–`6` select an option. The parent guards against double submission.
+- A keyboard help button is visible on choice items. `?` opens the sheet, `Esc` closes it, and
+  focus returns to the trigger.
 
 ### Speed (Gs)
 
@@ -135,8 +137,9 @@ stay in one place.
   1440 px with the template fallback; no horizontal overflow.
 - Launch screenshots captured from a real 12-item run: 116, 86th percentile, 1m53s, valid timing,
   9/12 correct. The set is in [`screenshots/`](screenshots/).
-- Playwright covers landing, onboarding, one answered item, the public leaderboard, and a completed
-  result at 390 and 1440 px. Axe reports zero serious/critical issues on onboarding and results.
+- Playwright covers landing, onboarding, one answered item, the public leaderboard, a completed
+  result, and the keyboard help dialog at 390 and 1440 px. Axe reports zero serious/critical issues
+  on onboarding and results.
 - Leaderboard and history also checked at 320 px with no horizontal overflow.
 - Opt-out removed all six real leaderboard rows; opt-in backfilled the best completed attempt;
   profile deletion cascaded attempts, items, and leaderboard rows.
