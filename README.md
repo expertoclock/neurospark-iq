@@ -20,8 +20,9 @@ small language model for optional coaching. Every scored answer is graded by det
 code, never by the model.
 
 > **Status:** Phase 6 AI coach. The five visual domains, IRT scoring, assessment API, playable flow,
-> demo leaderboard, attempt ledger, and optional local coach report are implemented with 175 tests;
-> deeper analytics, hints, the AI bonus round, and E2E coverage remain.
+> demo leaderboard, attempt ledger, and optional local coach report are implemented with 175
+> unit/integration tests and 8 Playwright checks; deeper analytics, hints, and the AI bonus round
+> remain.
 
 ---
 
@@ -97,6 +98,16 @@ The playable flow is:
 synthetic leaderboard cohort. The API contract is documented in [`docs/API.md`](docs/API.md); UI
 behavior and known gaps are in [`docs/UI.md`](docs/UI.md); the model, prompt, queue, fallback, and
 measured latency are in [`docs/LLM.md`](docs/LLM.md).
+
+### Quality gates
+
+```bash
+pnpm test        # Vitest unit and integration tests
+pnpm e2e         # Playwright smoke + axe at 390 and 1440 px
+pnpm check       # typecheck, lint, format, tests, production build
+```
+
+The first local E2E run needs `pnpm e2e:install` (or `pnpm exec playwright install chromium`).
 
 ### Docker
 

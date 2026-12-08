@@ -226,4 +226,4 @@ p50/p95/p99/max per generator from the real bank specs.
 The API and playable client are implemented, including the demo leaderboard, attempt ledger, and
 optional coach report. Scoring details are in [`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md); the HTTP
 contract is in [`docs/API.md`](API.md); UI behavior is in [`docs/UI.md`](UI.md). The next gates are
-deeper analytics, AI hints and the bonus round, and Playwright/axe coverage.
+deeper analytics and AI hints/bonus rounds.

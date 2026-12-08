@@ -221,7 +221,7 @@ export function OnboardingWizard() {
           <Logo className="size-10" />
           <span className="font-display text-lg font-black tracking-tight">NeuroSpark</span>
         </Link>
-        <div className="flex items-center gap-1.5" aria-label={`Step ${step} of 2`}>
+        <div role="group" className="flex items-center gap-1.5" aria-label={`Step ${step} of 2`}>
           <span
             className={cn('h-1.5 rounded-full', step === 1 ? 'bg-violet w-7' : 'bg-line w-3')}
           />
@@ -264,14 +264,13 @@ export function OnboardingWizard() {
                   >
                     <span
                       className={cn(
-                        'flex size-9 items-center justify-center rounded-full text-sm font-black sm:size-11',
+                        'avatar-initial flex size-9 items-center justify-center rounded-full text-sm font-black sm:size-11',
                         ACCENT_BG[candidate.accent],
                         ACCENT_FG[candidate.accent],
                       )}
+                      data-initial={candidate.label.slice(0, 1)}
                       aria-hidden="true"
-                    >
-                      {candidate.label.slice(0, 1)}
-                    </span>
+                    />
                     <span className="text-[0.6rem] font-bold tracking-wide sm:text-xs">
                       {candidate.label}
                     </span>
