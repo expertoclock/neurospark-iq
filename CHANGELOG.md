@@ -79,6 +79,8 @@ All notable changes to this project are documented here. The format follows
   avatar accessible-name mismatches.
 - Keyboard shortcuts help sheet with a focus trap, `?` trigger, Escape close, and focus return.
 - Dedicated `E2E` CI job with Playwright Chromium, traces, screenshots, and failure artifacts.
+- Result analytics: illustrative IQ distribution curve with the 95% interval band and a
+  five-domain percentile radar; 3 chart-geometry tests.
 
 ### Planned
 

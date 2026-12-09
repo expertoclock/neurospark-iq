@@ -15,7 +15,7 @@ intervals, and an optional local coach.
 - IRT 2PL scoring with EAP, SE, 95% intervals, demo norms, and validity flags.
 - Anonymous profile cookie, no accounts, export and delete.
 - Optional `lfm3:1.7b` coach note with a deterministic template fallback.
-- SQLite, Docker full/lite stacks, and 175 tests.
+- SQLite, Docker full/lite stacks, 178 tests, and 10 Playwright checks.
 
 ## What is demo-only
 

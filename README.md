@@ -20,9 +20,9 @@ small language model for optional coaching. Every scored answer is graded by det
 code, never by the model.
 
 > **Status:** Phase 6 AI coach. The five visual domains, IRT scoring, assessment API, playable flow,
-> demo leaderboard, attempt ledger, and optional local coach report are implemented with 175
-> unit/integration tests and 10 Playwright checks; deeper analytics, hints, and the AI bonus round
-> remain.
+> demo leaderboard, attempt ledger, and optional local coach report are implemented with 178
+> unit/integration tests and 10 Playwright checks; hints, the AI bonus round, and deeper trajectory
+> analytics remain.
 
 ---
 
@@ -70,8 +70,8 @@ score; the leaderboard is a synthetic demo cohort.
   deterministic template. Hints and the bonus round are still planned.
 - **Visual-first UI:** giant answer tiles, keyboard shortcuts, calm mode, colorblind-safe shape and
   pattern differences, kids theme, system dark theme, and an installable PWA (next).
-- **Deeper analytics (next):** gauge, bell curve, domain radar, adaptive trajectory, and
-  speed/accuracy curves beyond the current result ledger and history.
+- **Deeper analytics:** IQ distribution curve and five-domain percentile radar; gauge, adaptive
+  trajectory, and speed/accuracy curves remain planned.
 
 ## Quick start (development)
 
