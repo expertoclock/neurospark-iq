@@ -61,6 +61,8 @@ stay in one place.
 ## Result ledger
 
 - Full-scale IQ, 95% interval, percentile, tier, and the raw θ/SE.
+- IQ distribution curve with the 95% interval band and a five-domain percentile radar, both with
+  accessible SVG titles/descriptions and demo-norm labels.
 - Demo-norm label and a non-clinical disclaimer.
 - Validity banner; flags widen the interval and never change θ.
 - Domain bars with intervals, marked experimental.
@@ -151,7 +153,7 @@ stay in one place.
 - No sound toggle or synthesized audio yet.
 - No AI hints or optional AI bonus round yet; the coach note is the only model surface.
 - No PWA install flow yet.
-- No bell-curve, domain-radar, adaptive-trajectory, or speed/accuracy charts yet; history and the
-  leaderboard are the first analytics surfaces.
+- No gauge, adaptive-trajectory, or speed/accuracy charts yet; history and the leaderboard are the
+  first analytics surfaces.
 - High-contrast mode is not a separate toggle; kids and OS-dark palettes are implemented.
 - Calm-mode speed items need a product decision: exclude them or label the domain as untimed.

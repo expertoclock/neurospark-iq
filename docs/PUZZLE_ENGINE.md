@@ -213,9 +213,9 @@ then renders it. If the selection is invalid or unsolvable, a deterministic bonu
 
 ## Tests
 
-Current coverage: **175 tests** — all five domain generators, the deterministic core, the IRT 2PL
-psychometric engine, the assessment API, the playable client, leaderboard/history services, and the
-AI coach. Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net
+Current coverage: **178 tests** — all five domain generators, the deterministic core, the IRT 2PL
+psychometric engine, the assessment API, the playable client, leaderboard/history services, the
+AI coach, and result-chart geometry. Property coverage is 10,000 Gf seeds, 20,000 rotation/mirror seeds, 10,000 cube-net
 seeds, 10,000 Gq seeds, 10,000 span seeds, 10,000 N-back seeds, and 10,000 Gs seeds. Each domain
 builds a 240-item bank (Gv has 240 rotation/mirror plus 120 cube-net items).
 
@@ -226,4 +226,4 @@ p50/p95/p99/max per generator from the real bank specs.
 The API and playable client are implemented, including the demo leaderboard, attempt ledger, and
 optional coach report. Scoring details are in [`docs/PSYCHOMETRICS.md`](PSYCHOMETRICS.md); the HTTP
 contract is in [`docs/API.md`](API.md); UI behavior is in [`docs/UI.md`](UI.md). The next gates are
-deeper analytics and AI hints/bonus rounds.
+adaptive trajectory and speed/accuracy charts, plus AI hints and bonus rounds.

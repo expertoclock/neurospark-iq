@@ -37,6 +37,7 @@ import { Logo } from '@/components/brand/logo';
 import { buttonVariants } from '@/components/ui/button';
 
 import { ReportCard } from './report-card';
+import { DeeperAnalytics } from './deeper-analytics';
 
 const ACCENT_BAR = {
   violet: 'bg-violet',
@@ -365,6 +366,8 @@ export function ResultView({
         <ReportCard attemptId={attemptId} />
 
         <DomainBreakdown result={result} />
+
+        <DeeperAnalytics result={result} />
 
         <section
           aria-labelledby="meaning-title"

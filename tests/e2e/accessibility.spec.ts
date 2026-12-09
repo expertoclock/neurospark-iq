@@ -39,6 +39,9 @@ test('completed result has no serious or critical axe findings', async ({ contex
   await page.goto(`/results/${attemptId}`);
   await expect(page.getByText('Full-scale estimate', { exact: true })).toBeVisible();
   await expect(page.getByText(/95% interval:/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Deeper look' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'IQ estimate distribution' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Five-domain percentile profile' })).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
   const results = await new AxeBuilder({ page }).analyze();
