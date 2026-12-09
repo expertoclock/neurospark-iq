@@ -81,6 +81,9 @@ All notable changes to this project are documented here. The format follows
 - Dedicated `E2E` CI job with Playwright Chromium, traces, screenshots, and failure artifacts.
 - Result analytics: illustrative IQ distribution curve with the 95% interval band and a
   five-domain percentile radar; 3 chart-geometry tests.
+- Two-branch release model: protected `production` branch, `main` -> `production` promotion PRs,
+  `hotfix/*` support, a `Production source` policy check, and tag verification in the release and
+  container workflows.
 
 ### Planned
 

@@ -30,6 +30,7 @@ runtime stack. The seed is synthetic and clearly marked; it never creates real p
   - `docs: clarify demo norm limitations`
 - Keep PRs scoped. A PR over ~400 changed lines needs a stated reason.
 - Squash merge; delete the branch.
+- Production promotion and hotfix rules are in [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md).
 
 ## Required checks
 
