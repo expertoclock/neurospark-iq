@@ -2,6 +2,12 @@
 
 <!-- What changed, and why? Link the issue or phase. -->
 
+## Branch target
+
+- [ ] Feature/fix/docs PR targets `main`.
+- [ ] Production promotion targets `production` from `main` or `hotfix/*`, titled `release: …` or
+      `hotfix: …`.
+
 ## Type
 
 - [ ] Feature

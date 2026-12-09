@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - production
   pull_request:
     branches:
       - main
+      - production
 
 concurrency:
   group: docker-ci-${{ github.workflow }}-${{ github.ref }}

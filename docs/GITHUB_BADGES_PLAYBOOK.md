@@ -215,14 +215,17 @@ The canonical docs remain `docs/`; the wiki is a short entry point.
 
 ### Branch protection
 
-After CI is green on `main`:
+`main` and `production` are protected by repository rulesets. The model is documented in
+[`GIT_WORKFLOW.md`](GIT_WORKFLOW.md).
 
 - Require a pull request before merging.
-- Require status checks: `Quality`, `Docker`, `Analyze`.
+- Require status checks: `Quality`, `Docker`, `Analyze`, `Lighthouse audit`, `Dependency review`,
+  and `E2E`. `production` also requires `Production source`.
 - Require conversation resolution.
 - Require linear history and squash merges only.
 - Block force pushes and deletions.
 - Delete branches after merge.
+- Tags are created only on `production`; the release workflows verify this.
 
 For a solo maintainer, required approvals can stay at 0. Do not require your own review; it
 blocks the workflow.
