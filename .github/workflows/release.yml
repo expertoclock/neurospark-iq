@@ -20,6 +20,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Verify tag is on production
+        run: |
+          git fetch --no-tags origin production
+          git merge-base --is-ancestor HEAD FETCH_HEAD
+
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}

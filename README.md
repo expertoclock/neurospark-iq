@@ -171,7 +171,8 @@ client-side answer keys, mobile-first accessibility, honest norms, and a 2 vCPU 
 The repository automation and honest badge strategy are documented in
 [`docs/GITHUB_BADGES_PLAYBOOK.md`](docs/GITHUB_BADGES_PLAYBOOK.md). The launch pack, demo script,
 and honest community drafts are in [`docs/LAUNCH.md`](docs/LAUNCH.md); the pinned Discussion
-welcome post is in [`docs/DISCUSSIONS.md`](docs/DISCUSSIONS.md).
+welcome post is in [`docs/DISCUSSIONS.md`](docs/DISCUSSIONS.md); the branch and release model is in
+[`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md).
 
 ## Contributing
 

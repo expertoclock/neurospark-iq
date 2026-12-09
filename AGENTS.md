@@ -192,6 +192,12 @@ A change is done only when:
 
 - Branch from `main`: `feat/…`, `fix/…`, `docs/…`, `ci/…`, `test/…`, `chore/…`.
 - Conventional Commits only. Squash merge. Delete the branch after merge.
+- `main` is the development trunk. Do not add a permanent `dev` branch.
+- `production` is the release branch and accepts only PRs from `main` or `hotfix/*`, titled
+  `release: …` or `hotfix: …`. Promote `main` to `production` only after it is green.
+- Create version tags only on `production`; the release and container workflows verify that the tag
+  is on that branch.
+- Hotfix from `production`, merge to `production`, then backport to `main`.
 - Keep PRs scoped to one slice. A PR over ~400 changed lines needs a reason.
 - PR body: summary, screenshots (mobile + desktop), tests run, Docker impact,
   accessibility impact, psychometric impact, breaking changes.
